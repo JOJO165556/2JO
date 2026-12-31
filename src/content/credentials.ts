@@ -43,9 +43,7 @@ export const credentialTopicLabels: Record<CredentialTopic, L10n> = {
   other: { fr: "Autres parcours", en: "Other courses" },
 };
 
-const CREDLY_PROFILE = "https://www.credly.com/users/josue-hounkpati";
 const UNODC_CERTS = "https://elearningunodc.org/admin/tool/certificate/index.php?code=4307239404YH";
-const FORTINET_VERIFY = "https://training.fortinet.com/admin/tool/certificate/index.php";
 
 export const credentials: Credential[] = [
   // Certifications (exam or graded evaluation)
@@ -57,6 +55,7 @@ export const credentials: Credential[] = [
     topic: "dev-data",
     date: "2026-12-25",
     credentialId: "75292d4e-2c49-4f2f-a347-e9517140ea43",
+    verifyUrl: "https://graphacademy.neo4j.com/c/75292d4e-2c49-4f2f-a347-e9517140ea43",
     description: {
       fr: "Modélisation de graphes, requêtes Cypher et import de données.",
       en: "Graph modeling, Cypher queries, and data import.",
@@ -73,6 +72,8 @@ export const credentials: Credential[] = [
     date: "2026-12-23",
     expires: "2028-12-23",
     credentialId: "103596925OCI26FNDCFA",
+    verifyUrl:
+      "https://catalog-education.oracle.com/ords/certview/sharebadge?id=e97bc4f9ee895bd3fd0bee2af50d593fd46567ec2397e064c1ba47d1b45336b0",
     description: {
       fr: "Fondamentaux des services cloud Oracle Cloud Infrastructure.",
       en: "Core concepts and services of Oracle Cloud Infrastructure.",
@@ -87,6 +88,7 @@ export const credentials: Credential[] = [
     kind: "certification",
     topic: "dev-data",
     date: "2026-07",
+    verifyUrl: "https://www.freecodecamp.org/certification/jojovich/relational-databases-v9",
     description: {
       fr: "Bases relationnelles PostgreSQL, SQL et scripts Bash.",
       en: "PostgreSQL relational databases, SQL, and Bash scripting.",
@@ -119,7 +121,7 @@ export const credentials: Credential[] = [
     date: "2026-12-28",
     expires: "2028-12-28",
     credentialId: "1120995672YJ",
-    verifyUrl: FORTINET_VERIFY,
+    verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php?code=1120995672YJ",
     description: {
       fr: "Paysage des menaces et principes de base en cybersécurité.",
       en: "Threat landscape and foundational cybersecurity concepts.",
@@ -134,6 +136,7 @@ export const credentials: Credential[] = [
     kind: "certification",
     topic: "dev-data",
     date: "2026-07",
+    verifyUrl: "https://www.freecodecamp.org/certification/jojovich/front-end-development-libraries-v9",
     description: {
       fr: "Bibliothèques d'interface côté client (React et gestion d'état).",
       en: "Client-side interface libraries including React and state management.",
@@ -151,10 +154,40 @@ export const credentials: Credential[] = [
     topic: "security-network",
     date: "2026-12-28",
     credentialId: "3876803470YJ",
-    verifyUrl: FORTINET_VERIFY,
+    verifyUrl: "https://www.credly.com/badges/9889f354-0bb0-41a8-b298-747162469949",
     description: {
       fr: "Fondamentaux de la cybersécurité appliquée aux environnements cloud.",
       en: "Fundamentals of cybersecurity applied to cloud environments.",
+    },
+    featured: false,
+    inCv: false,
+  },
+  {
+    id: "mongodb-overview",
+    title: "MongoDB Overview: Core Concepts and Architecture",
+    issuer: "MongoDB",
+    kind: "training",
+    topic: "dev-data",
+    date: "2026",
+    verifyUrl: "https://www.credly.com/badges/e2195748-ef7b-4466-8d8e-2831f125cbf7",
+    description: {
+      fr: "Concepts essentiels et architecture d'une base documentaire MongoDB.",
+      en: "Core concepts and architecture of a MongoDB document database.",
+    },
+    featured: false,
+    inCv: false,
+  },
+  {
+    id: "mongodb-sql-to-doc",
+    title: "From Relational Model (SQL) to MongoDB's Document Model",
+    issuer: "MongoDB",
+    kind: "training",
+    topic: "dev-data",
+    date: "2026",
+    verifyUrl: "https://www.credly.com/badges/ba74d135-de91-4f04-885d-a0b88d798cb6",
+    description: {
+      fr: "Passage d'un schéma relationnel SQL vers une modélisation documentaire MongoDB.",
+      en: "Mapping relational SQL schemas to MongoDB document models.",
     },
     featured: false,
     inCv: false,
@@ -194,7 +227,7 @@ export const credentials: Credential[] = [
     kind: "training",
     topic: "cloud-infra",
     date: "2026-10",
-    verifyUrl: CREDLY_PROFILE,
+    verifyUrl: "https://www.credly.com/badges/abfe04bf-501d-4939-a6ba-f3ad2a9e7cc2/linked_in_profile",
     description: {
       fr: "Mise en pratique guidée des services cloud essentiels AWS.",
       en: "Hands-on practice across core AWS cloud services.",
@@ -210,6 +243,8 @@ export const credentials: Credential[] = [
     topic: "other",
     date: "2026-09-17",
     credentialId: "9803147077YH",
+    verifyUrl:
+      "https://mooc-campus.afd.fr/pluginfile.php/1/tool_certificate/issues/1789598982/9803147077YH.pdf",
     description: {
       fr: "Évaluation financière et viabilité d'un projet de développement.",
       en: "Financial appraisal and viability of development projects.",
@@ -240,7 +275,7 @@ export const credentials: Credential[] = [
     kind: "training",
     topic: "dev-data",
     date: "2026-04",
-    verifyUrl: CREDLY_PROFILE,
+    verifyUrl: "https://www.credly.com/badges/2738c731-4c67-4729-bc21-4e3f63863e93/",
     description: {
       fr: "Bases de la programmation Python et structures de données fondamentales.",
       en: "Python programming fundamentals and core data structures.",
@@ -255,7 +290,7 @@ export const credentials: Credential[] = [
     kind: "training",
     topic: "dev-data",
     date: "2026-04",
-    verifyUrl: CREDLY_PROFILE,
+    verifyUrl: "https://www.credly.com/badges/b746fe51-79b0-47e0-9c97-3765272c824d",
     description: {
       fr: "Modules, programmation orientée objet, exceptions et manipulation de fichiers en Python.",
       en: "Modules, object-oriented programming, exceptions, and file handling in Python.",
@@ -270,7 +305,7 @@ export const credentials: Credential[] = [
     kind: "training",
     topic: "security-network",
     date: "2025-07",
-    verifyUrl: CREDLY_PROFILE,
+    verifyUrl: "https://www.credly.com/badges/530e9b7d-1316-4ae7-8480-f70f47df3e13",
     description: {
       fr: "Bases des réseaux informatiques, adressage IP et protocoles de communication.",
       en: "Networking fundamentals, IP addressing, and communication protocols.",

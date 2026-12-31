@@ -32,6 +32,8 @@ export const projects: Project<StackKey>[] = [
     images: [],
     architectureSvg: "/projects/deedbook/architecture.svg",
     repoUrl: "https://github.com/JOJO165556/deedbook",
+    featured: true,
+    license: "MIT",
     offlineDemo: true,
     inCv: true,
     decisions: [
@@ -75,6 +77,7 @@ export const projects: Project<StackKey>[] = [
     images: [],
     architectureSvg: "/projects/cryptotracker-lab/architecture.svg",
     repoUrl: "https://github.com/JOJO165556/cryptotracker-lab",
+    featured: true,
     offlineDemo: true,
     inCv: true,
     decisions: [
@@ -118,6 +121,7 @@ export const projects: Project<StackKey>[] = [
     images: [],
     architectureSvg: "/projects/speedup-lab/architecture.svg",
     repoUrl: "https://github.com/JOJO165556/speedup-lab",
+    featured: true,
     offlineDemo: true,
     inCv: true,
     decisions: [
@@ -195,6 +199,7 @@ export const projects: Project<StackKey>[] = [
     stack: ["python", "django", "django-ninja", "django-channels", "redis", "websockets", "react", "typescript", "tailwind"],
     images: [],
     architectureSvg: "/projects/church-platform/architecture.svg",
+    featured: true,
     offlineDemo: true,
     isPrivate: true,
     inCv: true,
@@ -233,6 +238,7 @@ export const projects: Project<StackKey>[] = [
     },
     stack: ["dart", "flutter"],
     images: [],
+    featured: true,
     offlineDemo: true,
     isPrivate: true,
     inCv: true,
@@ -268,8 +274,8 @@ export const projects: Project<StackKey>[] = [
     stack: ["typescript", "nestjs", "prisma", "postgresql", "redis", "docker"],
     images: [],
     architectureSvg: "/projects/marketflow-backend/architecture.svg",
+    repoUrl: "https://github.com/MARKET-FLOW/MARKETFLOW-BACKEND",
     offlineDemo: true,
-    isPrivate: true,
     inCv: false,
     decisions: [
       {
@@ -320,8 +326,8 @@ export const projects: Project<StackKey>[] = [
   {
     id: "job-watcher",
     title: {
-      fr: "Backend Job Watcher",
-      en: "Backend Job Watcher",
+      fr: "Job Watcher",
+      en: "Job Watcher",
     },
     summary: {
       fr: "Pipeline automatisé de veille d'offres backend avec déduplication, score de fiabilité et alertes Telegram.",
@@ -375,8 +381,8 @@ export const projects: Project<StackKey>[] = [
     },
     stack: ["dart", "flutter", "e2ee"],
     images: [],
+    repoUrl: "https://github.com/IAI-OpenSource/IAI-CHAT",
     offlineDemo: true,
-    isPrivate: true,
     inCv: false,
     decisions: [
       {
@@ -410,6 +416,7 @@ export const projects: Project<StackKey>[] = [
     stack: ["python", "postgresql", "dbt", "prefect", "docker"],
     images: [],
     repoUrl: "https://github.com/JOJO165556/DistribPlus",
+    featured: true,
     offlineDemo: true,
     inCv: false,
     decisions: [
@@ -512,7 +519,8 @@ export const projects: Project<StackKey>[] = [
     stack: ["typescript", "react", "tailwind", "postgresql"],
     images: [],
     repoUrl: "https://github.com/JOJO165556/Track-Finance",
-    offlineDemo: true,
+    liveUrl: "https://track-finance-red.vercel.app/",
+    offlineDemo: false,
     inCv: false,
     decisions: [
       {
@@ -614,6 +622,7 @@ export const projects: Project<StackKey>[] = [
     stack: ["vue", "tailwind"],
     images: [],
     repoUrl: "https://github.com/JOJO165556/CVA",
+    liveUrl: "https://cva-lome.vercel.app/",
     offlineDemo: false,
     inCv: false,
     decisions: [

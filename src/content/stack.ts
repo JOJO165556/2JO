@@ -50,6 +50,7 @@ const stackEntries = [
   { key: "ngrok", label: "ngrok", category: "devops", featuredInWorld: false, inCv: false },
   { key: "git", label: "Git / GitHub Actions", category: "devops", featuredInWorld: false, inCv: true },
   { key: "linux", label: "Linux", category: "devops", featuredInWorld: false, inCv: true },
+  { key: "sentry", label: "Sentry", category: "devops", featuredInWorld: false, inCv: false },
   { key: "pytest", label: "pytest", category: "devops", featuredInWorld: false, inCv: true },
   { key: "dbt", label: "dbt Core", category: "devops", featuredInWorld: false, inCv: false },
   { key: "prefect", label: "Prefect", category: "devops", featuredInWorld: false, inCv: false },
@@ -58,6 +59,10 @@ const stackEntries = [
   { key: "ed25519", label: "Ed25519 / SHA-256", category: "architecture", featuredInWorld: false, inCv: true },
   { key: "clean-arch", label: "Clean Architecture / DDD", category: "architecture", featuredInWorld: false, inCv: true },
   { key: "tdd", label: "TDD", category: "architecture", featuredInWorld: false, inCv: true },
+  { key: "trivy", label: "Trivy", category: "architecture", featuredInWorld: false, inCv: false },
+  { key: "gitleaks", label: "Gitleaks", category: "architecture", featuredInWorld: false, inCv: false },
+  { key: "ruff", label: "Ruff", category: "architecture", featuredInWorld: false, inCv: false },
+  { key: "sonarqube", label: "SonarQube", category: "architecture", featuredInWorld: false, inCv: false },
   { key: "profiling", label: "cProfile / line_profiler", category: "architecture", featuredInWorld: false, inCv: false },
   { key: "e2ee", label: "E2EE / Bluetooth Mesh", category: "architecture", featuredInWorld: false, inCv: false },
 ] as const satisfies readonly StackItem[];

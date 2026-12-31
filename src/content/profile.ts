@@ -11,8 +11,8 @@ export const profile: ProfileContent = {
     en: "Understand, test, design.",
   },
   tagline: {
-    fr: "Développeur backend basé à Lomé (Togo). Je travaille principalement avec Python (FastAPI, Django), PostgreSQL, Docker et TypeScript, sur des projets comme Deedbook, CryptoTracker Lab et ETP.",
-    en: "Backend developer based in Lomé, Togo. I mainly work with Python (FastAPI, Django), PostgreSQL, Docker, and TypeScript across projects like Deedbook, CryptoTracker Lab, and ETP.",
+    fr: "Développeur backend basé à Lomé (Togo).\nJe travaille principalement avec Python (FastAPI, Django), PostgreSQL, Docker et TypeScript, sur des projets comme Deedbook, CryptoTracker Lab et ETP.",
+    en: "Backend developer based in Lomé, Togo.\nI mainly work with Python (FastAPI, Django), PostgreSQL, Docker, and TypeScript across projects like Deedbook, CryptoTracker Lab, and ETP.",
   },
   location: {
     fr: "Lomé, Togo",
@@ -22,6 +22,62 @@ export const profile: ProfileContent = {
     fr: "Ouvert aux opportunités backend à distance et aux collaborations techniques.",
     en: "Open to remote backend opportunities and technical collaborations.",
   },
+  heroAdrs: [
+    {
+      id: "adr-non-blocking-queue",
+      code: "ADR-01",
+      title: {
+        fr: "File non bloquante côté SDK",
+        en: "Non-blocking SDK queue",
+      },
+      context: {
+        fr: "Éviter qu'une indisponibilité du collecteur d'audit ne ralentisse ou ne fasse tomber l'application hôte.",
+        en: "Prevent audit collector downtime from slowing down or crashing the host application.",
+      },
+      tradeoff: {
+        fr: "File mémoire bornée et worker asynchrone : zéro blocage sur le chemin critique, au prix d'une perte contrôlée si le tampon sature.",
+        en: "Bounded in-memory queue and async worker: zero critical-path blocking, trading off controlled drops if the buffer saturates.",
+      },
+      projectId: "deedbook",
+      projectLabel: { fr: "Voir Deedbook", en: "See Deedbook" },
+    },
+    {
+      id: "adr-tamper-evident-log",
+      code: "ADR-02",
+      title: {
+        fr: "Journal d'audit détectable",
+        en: "Tamper-evident audit log",
+      },
+      context: {
+        fr: "Rendre toute altération ou suppression d'événement repérable, y compris depuis un accès direct à la base.",
+        en: "Make any event alteration or deletion detectable, including direct database access.",
+      },
+      tradeoff: {
+        fr: "Chaînage SHA-256, signatures Ed25519 et rapprochement pgAudit : intégrité vérifiable, mais surcoût d'écriture et gestion de clés à assumer.",
+        en: "SHA-256 chaining, Ed25519 signatures, and pgAudit reconciliation: verifiable integrity at the cost of write overhead and key management.",
+      },
+      projectId: "deedbook",
+      projectLabel: { fr: "Voir Deedbook", en: "See Deedbook" },
+    },
+    {
+      id: "adr-monolith-vs-services",
+      code: "ADR-03",
+      title: {
+        fr: "Monolithe modulaire vs services",
+        en: "Modular monolith vs services",
+      },
+      context: {
+        fr: "Choisir le bon découpage architectural sans payer trop tôt la complexité opérationnelle du distribué.",
+        en: "Pick the right architectural boundary without paying distributed-system operational overhead too early.",
+      },
+      tradeoff: {
+        fr: "Modules isolés dans un monolithe Django documenté par 15 ADR et comparaison concrète avec une version microservices e-commerce.",
+        en: "Isolated modules inside a Django monolith backed by 15 ADRs, paired with a concrete e-commerce microservices comparison.",
+      },
+      projectId: "cryptotracker-lab",
+      projectLabel: { fr: "Voir CryptoTracker Lab", en: "See CryptoTracker Lab" },
+    },
+  ],
   introTerminalLines: [
     {
       fr: "whoami : Yao Josué HOUNKPATI",

@@ -47,6 +47,12 @@ export interface Project<StackKey extends string = string> {
   architectureSvg?: string;
   /** Public repository URL only. Private repos omit this field. */
   repoUrl?: string;
+  /** Live deployment URL when available. */
+  liveUrl?: string;
+  /** Marks projects shown first before expanding the full list. */
+  featured?: boolean;
+  /** Optional open-source license identifier (e.g. "MIT"). */
+  license?: string;
   /** Marks projects with no live link and displays an honest offline badge. */
   offlineDemo: boolean;
   /** Marks private repositories so the UI explains why code is not linked. */
@@ -91,6 +97,16 @@ export interface WorkingPrinciple {
   evidenceLabel: L10n;
 }
 
+export interface HeroAdr {
+  id: string;
+  code: string;
+  title: L10n;
+  context: L10n;
+  tradeoff: L10n;
+  projectId: string;
+  projectLabel: L10n;
+}
+
 export interface ProfileContent {
   fullName: string;
   roleTitle: L10n;
@@ -98,6 +114,7 @@ export interface ProfileContent {
   tagline: L10n;
   location: L10n;
   availability: L10n;
+  heroAdrs: HeroAdr[];
   introTerminalLines: L10n[];
   journey: L10n[];
   goals: L10n[];

@@ -1,0 +1,41 @@
+/* Direction A : Carbone et laiton (60 % fond, 30 % surfaces, 10 % accent).
+   Contrastes pensés pour WCAG AA (au moins 4,5:1 pour le texte). */
+:root {
+  /* 60 % : fond carbone neutre */
+  --bg: #111110;
+  --bg-elev: #151513;
+
+  /* 30 % : cartes et blocs */
+  --surface: #191917;
+  --surface-2: #22211e;
+  --border: rgb(255 255 255 / 0.09);
+
+  /* Texte ivoire doux */
+  --text: #eceae4;
+  --text-muted: #a19e95;
+
+  /* 10 % : accent unique (laiton mat) */
+  --accent: #d99a4e;
+  --accent-ink: #14100b;
+  --accent-glow: rgb(217 154 78 / 0.32);
+
+  /* Statuts : réservés aux états, jamais décoratifs.
+     --warn est en ardoise froide pour ne pas concurrencer le laiton (--accent). */
+  --ok: #5fb88b;
+  --warn: #94a8b8;
+  --err: #d96b62;
+
+  /* Typographie */
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-body: "Sora Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Géométrie unique */
+  --radius: 14px;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.38);
+
+  /* Mouvement : une seule courbe, deux durées */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.2s;
+  --t-slow: 0.7s;
+}

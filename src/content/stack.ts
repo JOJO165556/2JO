@@ -15,6 +15,7 @@ const stackEntries = [
   { key: "sql", label: "SQL", category: "language", icon: "/stack/sql.webp", featuredInWorld: false, inCv: true },
   { key: "bash", label: "Bash", category: "language", icon: "/stack/bash.svg", featuredInWorld: false, inCv: true },
   { key: "dart", label: "Dart", category: "language", icon: "/stack/dart.svg", featuredInWorld: false, inCv: false },
+  { key: "java", label: "Java", category: "language", icon: "/stack/java.svg", featuredInWorld: false, inCv: false },
 
   { key: "fastapi", label: "FastAPI", category: "backend", icon: "/stack/fastapi.svg", featuredInWorld: true, inCv: true },
   { key: "django", label: "Django", category: "backend", icon: "/stack/django.svg", featuredInWorld: true, inCv: true },

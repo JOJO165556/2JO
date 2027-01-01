@@ -639,6 +639,49 @@ export const projects: Project<StackKey>[] = [
     ],
   },
   {
+    id: "gestion-restaurant",
+    title: {
+      fr: "Gestion Restau",
+      en: "Gestion Restau",
+    },
+    summary: {
+      fr: "Application de bureau Java 21 / Swing / SQLite pour la gestion de restaurant (commandes, produits, stock, statistiques, rôles Admin et Caissier).",
+      en: "Java 21 / Swing / SQLite desktop app for restaurant management (orders, products, inventory, statistics, Admin and Cashier roles).",
+    },
+    objective: {
+      fr: "Concevoir en TP une application autonome sans serveur (SQLite embarqué) avec validation atomique des commandes, alertes de stock critique et exports PDF/CSV.",
+      en: "Build a standalone serverless desktop app (embedded SQLite) for coursework with atomic order validation, low-stock alerts, and PDF/CSV exports.",
+    },
+    contribution: {
+      fr: "Travail en équipe sur le dépôt principal (MVC 4 couches, SQLite JDBC, Swing) et déclinaison packaging multi-plateforme (.deb, .rpm, .exe) via GitHub Actions.",
+      en: "Teamwork on the main repository (4-layer MVC, SQLite JDBC, Swing) plus a cross-platform packaging fork (.deb, .rpm, .exe) automated via GitHub Actions.",
+    },
+    role: {
+      fr: "Développeur (projet de groupe / TP)",
+      en: "Developer (team coursework project)",
+    },
+    stack: ["java", "sql", "github-actions"],
+    images: [
+      "/projects/gestion-restaurant/1.webp",
+      "/projects/gestion-restaurant/2.webp",
+      "/projects/gestion-restaurant/3.webp",
+      "/projects/gestion-restaurant/4.webp",
+    ],
+    repoUrl: "https://github.com/Laryssa-crypto/Java_project4",
+    offlineDemo: false,
+    inCv: false,
+    decisions: [
+      {
+        fr: "Architecture MVC 4 couches (model, dao, service, controller, view) et base SQLite locale sans configuration serveur.",
+        en: "4-layer MVC architecture (model, dao, service, controller, view) with zero-config local SQLite storage.",
+      },
+      {
+        fr: "Transactions atomiques à la validation des commandes (déduction de stock + mise à jour d'état) et restitution automatique en cas d'annulation.",
+        en: "Atomic transactions on order validation (stock deduction + status update) with automatic restock on cancellation.",
+      },
+    ],
+  },
+  {
     id: "monolith-vs-microservices",
     title: {
       fr: "Monolithe vs Microservices (e-commerce)",

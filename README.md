@@ -1,8 +1,6 @@
 # 2JO Portfolio
 
-Portfolio bilingue (FR/EN) de **Yao Josué HOUNKPATI**, développeur backend (L3 GLSI).
-
-Site en ligne : https://2jo.yjh-dev.workers.dev
+Portfolio bilingue (FR/EN) de **JOJO**, développeur backend (L3 GLSI).
 
 ## Principe
 
@@ -35,14 +33,14 @@ npm run cv:pdf       # Générer public/cv-fr.pdf et public/cv-en.pdf
 
 ```text
 src/
-  content/   Source unique typée FR/EN (profil, projets, stack, expériences, certifications)
-  ui/        Sections, pages, composants réutilisables et route /cv
-  styles/    Tokens CSS Carbone et laiton (thèmes sombre et clair)
-  world/     Couche 3D légère en lazy-load (fallback silencieux si WebGL indisponible)
-  camera/    Rig caméra lié au scroll
-  state/     Store Zustand (langue, thème, section active, intro)
-public/      Assets statiques optimisés, SEO (sitemap.xml, robots.txt, og-image.png) et CV PDF
-scripts/     Scripts Node (optimisation d'images, export PDF, assets de marque)
+├── content/   Source unique typée FR/EN (profil, projets, stack, expériences, certifications)
+├── ui/        Sections, pages, composants réutilisables et route /cv
+├── styles/    Tokens CSS Carbone et laiton (thèmes sombre et clair)
+├── world/     Couche 3D légère en lazy-load (fallback silencieux si WebGL indisponible)
+├── camera/    Rig caméra lié au scroll
+└── state/     Store Zustand (langue, thème, section active, intro)
+public/        Assets statiques optimisés, SEO (sitemap.xml, robots.txt, og-image.png) et CV PDF
+scripts/       Scripts Node (optimisation d'images, export PDF, assets de marque)
 ```
 
 ## Déploiement
@@ -57,4 +55,4 @@ Hébergé sur **Cloudflare Workers Static Assets** avec build automatique depuis
 
 ## Licence
 
-Code du portfolio par [Yao Josué HOUNKPATI](https://github.com/JOJO165556).
+Code du portfolio par [JOJO](https://github.com/JOJO165556).

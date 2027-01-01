@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Remplace https://TON-DOMAINE par ton nom de domaine final avant indexation Search Console -->
   <url>
-    <loc>https://TON-DOMAINE/</loc>
+    <loc>https://2jo.hounkpatijosue2020.workers.dev/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://TON-DOMAINE/cv</loc>
+    <loc>https://2jo.hounkpatijosue2020.workers.dev/cv</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

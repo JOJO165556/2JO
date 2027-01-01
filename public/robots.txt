@@ -2,8 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /whoami
 
-# Remplace par ton domaine final avant mise en ligne (sans vercel.app) :
-# Sitemap: https://TON-DOMAINE/sitemap.xml
+Sitemap: https://2jo.hounkpatijosue2020.workers.dev/sitemap.xml
 
 # Step 2/3 : Bravo, tu lis vraiment les fichiers que les autres ignorent.
 # Prochaine route : /whoami

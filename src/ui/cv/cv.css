@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Dedicated A4 single-page ATS-friendly single-column CV sheet.
+   Always renders dark ink on white paper for printing and ATS parsing. */
+.cv-shell {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 1.5rem 1rem 3rem;
+}
+
+.cv-toolbar {
+  margin: 0 auto 1.25rem;
+  display: flex;
+  max-width: 210mm;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cv-sheet {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #141413;
+  padding: 13mm 14mm;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+  font-family: var(--font-body);
+  font-size: 9pt;
+  line-height: 1.4;
+}
+
+.cv-sheet h1 {
+  font-family: var(--font-display);
+  font-size: 18.5pt;
+  line-height: 1.08;
+  font-weight: 700;
+  color: #111110;
+  letter-spacing: -0.02em;
+}
+
+.cv-sheet h2 {
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8c5a1e;
+  border-bottom: 1px solid #d6d1c6;
+  padding-bottom: 2pt;
+  margin-bottom: 4.5pt;
+}
+
+.cv-sheet a {
+  color: #141413;
+  text-decoration: none;
+}
+
+.cv-sheet a:hover {
+  text-decoration: underline;
+}
+
+.cv-section {
+  margin-top: 10.5pt;
+}
+
+.cv-meta {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  color: #52504a;
+}
+
+.cv-muted {
+  color: #3d3c37;
+}
+
+@media (max-width: 720px) {
+  .cv-sheet {
+    min-height: auto;
+    padding: 1.25rem;
+    font-size: 9.2pt;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #141413 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv-shell {
+    min-height: auto;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .cv-toolbar {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 10mm 13mm;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}

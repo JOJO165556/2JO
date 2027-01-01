@@ -182,8 +182,8 @@ export const projects: Project<StackKey>[] = [
       en: "Community Digital Portal (PWA)",
     },
     summary: {
-      fr: "Plateforme web pour ma communauté religieuse avec membres, directs, chat WebSocket et notifications push.",
-      en: "Web platform for my church community with member accounts, live streams, WebSocket chat, and push alerts.",
+      fr: "Plateforme web pour une communauté religieuse avec membres, directs, chat WebSocket et notifications push.",
+      en: "Web platform for a church community with member accounts, live streams, WebSocket chat, and push alerts.",
     },
     objective: {
       fr: "Regrouper la vie communautaire et la médiathèque dans un seul outil accessible sur mobile.",
@@ -264,8 +264,8 @@ export const projects: Project<StackKey>[] = [
       en: "MarketFlow Backend",
     },
     summary: {
-      fr: "API collaborative de gestion de point de vente (caisse, stocks, utilisateurs, ventes) en NestJS, Prisma, PostgreSQL et Redis.",
-      en: "Collaborative point-of-sale backend API (checkout, inventory, users, sales) built with NestJS, Prisma, PostgreSQL, and Redis.",
+      fr: "API collaborative multi-tenant de gestion de point de vente (caisse, stocks, utilisateurs, ventes).",
+      en: "Collaborative multi-tenant point-of-sale backend API (checkout, inventory, users, sales).",
     },
     objective: {
       fr: "Structurer un backend transactionnel fiable en équipe pour gérer les ventes et les stocks en magasin.",
@@ -288,7 +288,7 @@ export const projects: Project<StackKey>[] = [
     architectureSvg: "/projects/marketflow-backend/architecture.svg",
     repoUrl: "https://github.com/MARKET-FLOW/MARKETFLOW-BACKEND",
     offlineDemo: true,
-    inCv: false,
+    inCv: true,
     decisions: [
       {
         fr: "Transactions atomiques sur la création de vente pour maintenir la cohérence du stock.",

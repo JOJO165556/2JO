@@ -18,6 +18,10 @@ export const profile: ProfileContent = {
     fr: "Lomé, Togo",
     en: "Lomé, Togo",
   },
+  drivingLicense: {
+    fr: "Permis B",
+    en: "Driver's license B",
+  },
   availability: {
     fr: "Ouvert aux opportunités backend à distance et aux collaborations techniques.",
     en: "Open to remote backend opportunities and technical collaborations.",
@@ -102,8 +106,8 @@ export const profile: ProfileContent = {
       en: "I started university with a first year in mathematics at the Faculty of Sciences (FDS) of the University of Lomé (2023 to 2024), before joining IAI-Togo in Software Engineering and Information Systems (since 2024).",
     },
     {
-      fr: "En construisant des applications concrètes, notamment le site PWA de ma communauté religieuse, j'ai confirmé mon attrait pour le développement backend, la modélisation de données et la robustesse des services.",
-      en: "While building real applications, including the PWA website for my church community, I confirmed my focus on backend engineering, data modeling, and service reliability.",
+      fr: "En construisant des applications concrètes, notamment le site PWA d'une communauté religieuse, j'ai confirmé mon attrait pour le développement backend, la modélisation de données et la robustesse des services.",
+      en: "While building real applications, including a PWA website for a church community, I confirmed my focus on backend engineering, data modeling, and service reliability.",
     },
     {
       fr: "Mon stage chez KAUZA (juin à août 2026) m'a confronté aux réalités du développement en entreprise. Depuis septembre 2026, je poursuis en poste contractuel comme développeur web junior.",

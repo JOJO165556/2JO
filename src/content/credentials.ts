@@ -152,7 +152,7 @@ export const credentials: Credential[] = [
       en: "Client-side interface libraries including React and state management.",
     },
     featured: false,
-    inCv: false,
+    inCv: true,
   },
 
   // Trainings and badges (courses completed)
@@ -244,7 +244,7 @@ export const credentials: Credential[] = [
     kind: "training",
     topic: "cloud-infra",
     date: "2026-10",
-    verifyUrl: "https://www.credly.com/badges/abfe04bf-501d-4939-a6ba-f3ad2a9e7cc2/linked_in_profile",
+    verifyUrl: "https://www.credly.com/badges/abfe04bf-501d-4939-a6ba-f3ad2a9e7cc2",
     image: "/credentials/aws-cloud-quest.webp",
     isBadgeImage: true,
     description: {
@@ -338,6 +338,6 @@ export const credentials: Credential[] = [
       en: "Networking fundamentals, IP addressing, and communication protocols.",
     },
     featured: false,
-    inCv: true,
+    inCv: false,
   },
 ];

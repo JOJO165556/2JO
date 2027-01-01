@@ -56,7 +56,7 @@ const stackEntries = [
   { key: "pytest", label: "pytest", category: "devops", icon: "/stack/pytest.svg", featuredInWorld: false, inCv: true },
   { key: "dbt", label: "dbt Core", category: "devops", icon: "/stack/dbt.svg", featuredInWorld: false, inCv: false },
   { key: "prefect", label: "Prefect", category: "devops", icon: "/stack/prefect.svg", featuredInWorld: false, inCv: false },
-  { key: "xtrabackup", label: "Percona XtraBackup", category: "devops", featuredInWorld: false, inCv: true },
+  { key: "xtrabackup", label: "Percona XtraBackup", category: "devops", featuredInWorld: false, inCv: false },
 
   { key: "ed25519", label: "Ed25519 / SHA-256", category: "architecture", featuredInWorld: false, inCv: true },
   { key: "clean-arch", label: "Clean Architecture / DDD", category: "architecture", featuredInWorld: false, inCv: true },

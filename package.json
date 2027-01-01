@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
-    "images:build": "node scripts/optimize-images.mjs"
+    "images:build": "node scripts/optimize-images.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.5",
@@ -36,6 +37,7 @@
     "eslint": "^9.22.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
+    "playwright": "^1.66.1",
     "prettier": "^3.5.3",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.1.0",

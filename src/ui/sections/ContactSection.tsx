@@ -1,10 +1,14 @@
+import { Link } from "react-router-dom";
 import { buildMailtoUrl, buildWhatsAppUrl, links, profile, type L10n } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
 import { ExternalLinkIcon } from "../primitives/Icons";
 import { MirrorButton, MirrorLink } from "../primitives/MirrorButton";
 import { SectionHeading } from "../primitives/SectionHeading";
 
-const labels: Record<"title" | "subtitle" | "email" | "linkedin" | "whatsapp" | "cv", L10n> = {
+const labels: Record<
+  "title" | "subtitle" | "email" | "linkedin" | "whatsapp" | "cvPdf" | "cvView",
+  L10n
+> = {
   title: { fr: "Contact", en: "Contact" },
   subtitle: {
     fr: "Vous pouvez me joindre directement sur LinkedIn, par e-mail ou sur WhatsApp.",
@@ -13,7 +17,8 @@ const labels: Record<"title" | "subtitle" | "email" | "linkedin" | "whatsapp" | 
   email: { fr: "Envoyer un e-mail", en: "Send an email" },
   linkedin: { fr: "LinkedIn", en: "LinkedIn" },
   whatsapp: { fr: "WhatsApp", en: "WhatsApp" },
-  cv: { fr: "CV (PDF bientôt)", en: "CV (PDF coming soon)" },
+  cvPdf: { fr: "Télécharger le CV (PDF)", en: "Download CV (PDF)" },
+  cvView: { fr: "Voir le CV", en: "View CV" },
 };
 
 /** Direct contact section using mirror buttons on primary actions only. */
@@ -51,6 +56,20 @@ export function ContactSection() {
             {labels.whatsapp[locale]}
             <ExternalLinkIcon className="h-3.5 w-3.5" />
           </MirrorLink>
+
+          <MirrorLink href={links.cvPdf[locale]}>
+            {labels.cvPdf[locale]}
+          </MirrorLink>
+        </div>
+
+        <div className="mt-5">
+          <Link
+            to={`/cv?lang=${locale}`}
+            className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] underline-offset-4 hover:underline"
+            style={{ color: "var(--accent)" }}
+          >
+            {labels.cvView[locale]}
+          </Link>
         </div>
 
         <footer

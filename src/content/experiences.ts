@@ -18,12 +18,12 @@ export const experiences: Experience[] = [
     start: "2026-09",
     bullets: [
       {
-        fr: "Développement et maintenance de fonctionnalités web côté backend et intégration API.",
-        en: "Developing and maintaining backend web features and API integrations.",
+        fr: "Ajout d'endpoints API et implémentation des interfaces correspondantes.",
+        en: "Added API endpoints and implemented the matching user interfaces.",
       },
       {
-        fr: "Contribution à la stabilité applicative et au suivi des livraisons en environnement de production.",
-        en: "Contributing to application stability and release follow-up in production environments.",
+        fr: "Maintenance de fonctionnalités web et suivi des livraisons en environnement de production.",
+        en: "Maintained web features and followed up on production releases.",
       },
     ],
     inCv: true,
@@ -46,12 +46,12 @@ export const experiences: Experience[] = [
     end: "2026-08-22",
     bullets: [
       {
-        fr: "Immersion dans les pratiques de développement en entreprise et découverte du cycle de vie d'applications en production.",
-        en: "Hands-on immersion in company software engineering practices and production application lifecycles.",
+        fr: "Intégration d'une API : réalisation des interfaces, liaison aux endpoints et logique métier associée.",
+        en: "API integration: built interfaces, wired endpoints, and implemented the supporting logic.",
       },
       {
-        fr: "Participation à l'évolution de services existants, à la résolution de bugs et aux tests avant mise en ligne.",
-        en: "Contributed to existing services, bug fixes, and pre-release testing.",
+        fr: "Découverte des pratiques de développement en entreprise et du cycle de vie d'une application en production.",
+        en: "Gained hands-on exposure to company software workflows and production application lifecycles.",
       },
     ],
     inCv: true,

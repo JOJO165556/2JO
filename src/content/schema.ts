@@ -119,6 +119,7 @@ export interface ProfileContent {
   motto: L10n;
   tagline: L10n;
   location: L10n;
+  drivingLicense?: L10n;
   availability: L10n;
   heroAdrs: HeroAdr[];
   introTerminalLines: L10n[];

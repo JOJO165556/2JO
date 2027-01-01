@@ -134,11 +134,11 @@ export function ProfileSection() {
           <h3 className="mb-4 font-mono text-xs tracking-widest uppercase sm:mb-5" style={{ color: "var(--accent)" }}>
             {labels.principles[locale]}
           </h3>
-          <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
             {profile.principles.map((principle) => (
               <article
                 key={principle.id}
-                className="flex h-full flex-col justify-between rounded-[var(--radius)] border p-5 sm:p-6"
+                className="flex h-full min-w-0 flex-col justify-between rounded-[var(--radius)] border p-5 sm:p-6"
                 style={{
                   backgroundColor: "var(--surface)",
                   borderColor: "var(--border)",

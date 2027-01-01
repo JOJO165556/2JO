@@ -36,11 +36,23 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <a
           href="#intro"
-          className="inline-flex min-h-11 items-center font-mono text-sm font-medium tracking-tight"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-sm font-medium tracking-tight"
           style={{ color: "var(--text)" }}
         >
-          <span style={{ color: "var(--accent)" }}>jojo</span>
-          <span style={{ color: "var(--text-muted)" }}>/portfolio</span>
+          <span
+            className="rounded-[6px] border px-1.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase"
+            style={{
+              borderColor: "rgb(217 154 78 / 0.45)",
+              backgroundColor: "rgb(217 154 78 / 0.12)",
+              color: "var(--accent)",
+            }}
+          >
+            GET
+          </span>
+          <span>
+            <span style={{ color: "var(--accent)" }}>jojo</span>
+            <span style={{ color: "var(--text-muted)" }}>/portfolio</span>
+          </span>
         </a>
 
         <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"} className="hidden items-center gap-1 md:flex">

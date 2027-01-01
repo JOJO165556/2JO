@@ -10,3 +10,5 @@ Thumbs.db
 coverage
 certifs_formations/*.pdf
 certifs_formations/*.jpg
+assets-bruts/branding/*
+!assets-bruts/branding/.gitkeep

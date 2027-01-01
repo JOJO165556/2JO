@@ -7,8 +7,8 @@ import { SectionHeading } from "../primitives/SectionHeading";
 const labels: Record<"title" | "subtitle" | "email" | "linkedin" | "whatsapp" | "cv", L10n> = {
   title: { fr: "Contact", en: "Contact" },
   subtitle: {
-    fr: "Pas de formulaire : vous pouvez me joindre directement sur LinkedIn, par e-mail ou sur WhatsApp.",
-    en: "No contact form: reach out directly on LinkedIn, by email, or on WhatsApp.",
+    fr: "Vous pouvez me joindre directement sur LinkedIn, par e-mail ou sur WhatsApp.",
+    en: "Reach out directly on LinkedIn, by email, or on WhatsApp.",
   },
   email: { fr: "Envoyer un e-mail", en: "Send an email" },
   linkedin: { fr: "LinkedIn", en: "LinkedIn" },

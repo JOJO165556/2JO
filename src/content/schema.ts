@@ -21,6 +21,8 @@ export interface StackItem<K extends string = string> {
   key: K;
   label: string;
   category: StackCategory;
+  /** Optional SVG logo path under /stack/. */
+  icon?: string;
   /** Shows the item in the 3D logo drop column. */
   featuredInWorld: boolean;
   /** Includes the item in the CV skills section. */
@@ -43,6 +45,10 @@ export interface Project<StackKey extends string = string> {
   stack: StackKey[];
   /** Relative paths to 1 to 3 optimised captures under /projects/<id>/. */
   images: string[];
+  /** Optional local demo video path under /projects/<id>/. */
+  demoVideo?: string;
+  /** 0-based indices of captures to frame inside a minimal mobile device bezel. */
+  mobileImages?: number[];
   /** Draw.io SVG diagram path used when no screenshot is available. */
   architectureSvg?: string;
   /** Public repository URL only. Private repos omit this field. */

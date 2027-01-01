@@ -91,8 +91,8 @@ export const education: Education[] = [
     start: "2023",
     end: "2024",
     details: {
-      fr: "Bases en logique, analyse et modélisation mathématique.",
-      en: "Foundations in logic, analysis, and mathematical modeling.",
+      fr: "Bases en logique, algèbre et analyse.",
+      en: "Foundations in logic, algebra, and analysis.",
     },
     inCv: true,
   },

@@ -116,8 +116,8 @@ export const profile: ProfileContent = {
       en: "Today, I focus on backend development and actively deepen System Design across projects to structure services thoughtfully and reason about trade-offs.",
     },
     {
-      fr: "J'approfondis également le SRE (fiabilité, continuité, résilience) en parallèle comme atout complémentaire au System Design, avec le DevOps pour mieux maîtriser le déploiement et l'exploitation.",
-      en: "I am also deepening SRE (reliability, continuity, resilience) alongside System Design as a complementary strength, together with DevOps to better handle deployment and operations.",
+      fr: "J'approfondis également le SRE (fiabilité, continuité, résilience) en parallèle comme atout complémentaire au System Design, et j'utilise quelques outils DevOps au besoin.",
+      en: "I am also deepening SRE (reliability, continuity, resilience) alongside System Design as a complementary strength, and I use a few DevOps tools as needed.",
     },
     {
       fr: "Mon objectif à long terme est d'évoluer vers un rôle de System Architect capable de prendre des décisions techniques justifiées et durables.",

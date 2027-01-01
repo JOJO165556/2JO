@@ -1,8 +1,11 @@
+import { useState } from "react";
 import {
   stackCategoryLabels,
   stackItems,
   type L10n,
   type StackCategory,
+  type StackItem,
+  type StackKey,
 } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
 import { SectionHeading } from "../primitives/SectionHeading";
@@ -10,8 +13,8 @@ import { SectionHeading } from "../primitives/SectionHeading";
 const labels: Record<"title" | "subtitle", L10n> = {
   title: { fr: "Stack technique", en: "Technical stack" },
   subtitle: {
-    fr: "Technologies pratiquées dans mes projets, organisées par couche logicielle. La version 3D s'appuiera sur cette même liste.",
-    en: "Technologies used across my projects, grouped by layer. The 3D overlay will read from this same list.",
+    fr: "Outils et technologies utilisés dans mes projets. Survolez ou touchez un logo pour afficher son nom.",
+    en: "Tools and technologies used across my projects. Hover or tap a logo to display its name.",
   },
 };
 
@@ -24,9 +27,59 @@ const categoryOrder: StackCategory[] = [
   "architecture",
 ];
 
-/** Categorized DOM stack overview serving as the accessible source alongside the 3D scene. */
+/** Categorized stack displaying only tools with official SVG/WebP logos and hover/tap tooltips. */
 export function StackSection() {
   const locale = usePortfolioStore((s) => s.locale);
+  const [activeKey, setActiveKey] = useState<StackKey | null>(null);
+
+  const renderLogo = (item: StackItem<StackKey>) => {
+    const isActive = activeKey === item.key;
+    return (
+      <li key={item.key} className="relative">
+        <button
+          type="button"
+          onMouseEnter={() => setActiveKey(item.key)}
+          onMouseLeave={() => setActiveKey((prev) => (prev === item.key ? null : prev))}
+          onFocus={() => setActiveKey(item.key)}
+          onBlur={() => setActiveKey((prev) => (prev === item.key ? null : prev))}
+          onClick={() => setActiveKey((prev) => (prev === item.key ? null : item.key))}
+          aria-label={item.label}
+          title={item.label}
+          className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-[var(--radius)] border transition-colors"
+          style={{
+            borderColor: isActive ? "var(--accent)" : "var(--border)",
+            backgroundColor: isActive ? "var(--surface-2)" : "var(--bg-elev)",
+            transitionDuration: "var(--t-fast)",
+          }}
+        >
+          <img
+            src={item.icon}
+            alt=""
+            width={24}
+            height={24}
+            loading="lazy"
+            className="h-6 w-6 object-contain"
+            aria-hidden="true"
+          />
+        </button>
+
+        {isActive ? (
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-[6px] border px-2 py-1 font-mono text-xs whitespace-nowrap"
+            style={{
+              borderColor: "var(--accent)",
+              backgroundColor: "var(--surface)",
+              color: "var(--text)",
+              boxShadow: "var(--shadow)",
+            }}
+          >
+            {item.label}
+          </span>
+        ) : null}
+      </li>
+    );
+  };
 
   return (
     <section
@@ -41,36 +94,30 @@ export function StackSection() {
           subtitle={labels.subtitle[locale]}
         />
 
-        <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {categoryOrder.map((category) => {
-            const items = stackItems.filter((item) => item.category === category);
+            const withIcons = stackItems.filter(
+              (item) => item.category === category && Boolean(item.icon),
+            );
+            if (withIcons.length === 0) return null;
+
             return (
               <div
                 key={category}
-                className="rounded-[var(--radius)] border p-5 sm:p-6"
+                className="flex h-full min-w-0 flex-col rounded-[var(--radius)] border p-5 sm:p-6"
                 style={{
                   backgroundColor: "var(--surface)",
                   borderColor: "var(--border)",
                 }}
               >
-                <h3 className="mb-4 font-mono text-[0.8125rem] tracking-widest uppercase" style={{ color: "var(--accent)" }}>
+                <h3
+                  className="mb-4 font-mono text-[0.8125rem] tracking-widest uppercase"
+                  style={{ color: "var(--accent)" }}
+                >
                   {stackCategoryLabels[category][locale]}
                 </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <li
-                      key={item.key}
-                      className="rounded-[var(--radius)] border px-3 py-1.5 font-mono text-[0.8125rem]"
-                      style={{
-                        borderColor: "var(--border)",
-                        backgroundColor: "var(--bg-elev)",
-                        color: "var(--text)",
-                      }}
-                    >
-                      {item.label}
-                    </li>
-                  ))}
-                </ul>
+
+                <ul className="flex flex-wrap gap-2.5">{withIcons.map(renderLogo)}</ul>
               </div>
             );
           })}

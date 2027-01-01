@@ -87,7 +87,7 @@ export function IntroGlitch() {
         }}
       >
         <p className="text-xs" style={{ color: "#a19e95" }}>
-          $ POST /portfolio HTTP/1.1
+          $ POST /portfolio HTTP/2
         </p>
 
         <p

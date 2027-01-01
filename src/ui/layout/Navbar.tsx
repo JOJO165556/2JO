@@ -1,7 +1,28 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { L10n } from "../../content";
+import { useReducedMotion } from "../../perf/useReducedMotion";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
-import { CloseIcon, MenuIcon } from "../primitives/Icons";
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "../primitives/Icons";
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (updateCallback: () => void) => {
+    ready: Promise<void>;
+    finished: Promise<void>;
+  };
+};
+
+function spawnPhotonWave(x: number, y: number, radius: number) {
+  const wave = document.createElement("span");
+  wave.className = "theme-photon-wave";
+  const diameter = radius * 2;
+  wave.style.left = `${x}px`;
+  wave.style.top = `${y}px`;
+  wave.style.width = `${diameter}px`;
+  wave.style.height = `${diameter}px`;
+  document.body.appendChild(wave);
+  window.setTimeout(() => wave.remove(), 820);
+}
 
 interface NavItem {
   id: string;
@@ -20,26 +41,130 @@ const navItems: NavItem[] = [
 export function Navbar() {
   const locale = usePortfolioStore((s) => s.locale);
   const toggleLocale = usePortfolioStore((s) => s.toggleLocale);
+  const theme = usePortfolioStore((s) => s.theme);
+  const toggleTheme = usePortfolioStore((s) => s.toggleTheme);
   const activeSection = usePortfolioStore((s) => s.activeSection);
   const setActiveSection = usePortfolioStore((s) => s.setActiveSection);
+  const reducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const themeAnimatingRef = useRef(false);
+
+  useEffect(() => {
+    let rafId: number | null = null;
+    const updateProgress = () => {
+      rafId = null;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      setScrollProgress(pct);
+    };
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleThemeToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+
+    if (reducedMotion) {
+      document.documentElement.dataset.theme = nextTheme;
+      toggleTheme();
+      return;
+    }
+
+    if (themeAnimatingRef.current) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const doc = document as ViewTransitionDocument;
+
+    if (typeof doc.startViewTransition !== "function") {
+      themeAnimatingRef.current = true;
+      document.documentElement.classList.add("theme-transitioning");
+      document.documentElement.dataset.theme = nextTheme;
+      toggleTheme();
+      spawnPhotonWave(x, y, endRadius);
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-transitioning");
+        themeAnimatingRef.current = false;
+      }, 650);
+      return;
+    }
+
+    themeAnimatingRef.current = true;
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
+        document.documentElement.dataset.theme = nextTheme;
+        toggleTheme();
+      });
+    });
+
+    transition.ready
+      .then(() => {
+        spawnPhotonWave(x, y, endRadius);
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 780,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {
+        // Ignore aborted transition errors
+      });
+
+    transition.finished.finally(() => {
+      themeAnimatingRef.current = false;
+    });
+  };
 
   const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     setMenuOpen(false);
     setActiveSection(id);
     const target = document.getElementById(id);
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", `#${id}`);
-    }
+    if (!target) return;
+
+    event.preventDefault();
+    window.history.replaceState(null, "", `#${id}`);
+
+    // Scroll after closing the menu using the fixed 64px header bar height + breathing room
+    window.requestAnimationFrame(() => {
+      const headerOffset = 72;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+      window.scrollTo({
+        top,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    });
   };
 
   return (
     <header
       className="sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
-        backgroundColor: "rgb(17 17 16 / 0.88)",
+        backgroundColor: "var(--nav-bg)",
         borderColor: "var(--border)",
       }}
     >
@@ -90,6 +215,29 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={handleThemeToggle}
+            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius)] border transition-colors"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+              color: "var(--text)",
+              transitionDuration: "var(--t-fast)",
+            }}
+            aria-label={
+              theme === "dark"
+                ? locale === "fr"
+                  ? "Activer le thème clair"
+                  : "Switch to light theme"
+                : locale === "fr"
+                  ? "Activer le thème sombre"
+                  : "Switch to dark theme"
+            }
+          >
+            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          </button>
+
+          <button
+            type="button"
             onClick={toggleLocale}
             className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius)] border px-3 font-mono text-xs uppercase transition-colors"
             style={{
@@ -131,8 +279,11 @@ export function Navbar() {
       {menuOpen ? (
         <nav
           aria-label={locale === "fr" ? "Menu mobile" : "Mobile menu"}
-          className="border-t px-4 py-3 md:hidden"
-          style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-elev)" }}
+          className="absolute right-0 left-0 top-full border-b px-4 py-3 shadow-lg backdrop-blur-md md:hidden"
+          style={{
+            borderColor: "var(--border)",
+            backgroundColor: "var(--nav-bg)",
+          }}
         >
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -156,6 +307,16 @@ export function Navbar() {
           </ul>
         </nav>
       ) : null}
+
+      <div
+        className="pointer-events-none h-[2px] w-full origin-left"
+        style={{
+          backgroundColor: "var(--accent)",
+          transform: `scaleX(${scrollProgress})`,
+          opacity: scrollProgress > 0.01 ? 0.9 : 0,
+        }}
+        aria-hidden="true"
+      />
     </header>
   );
 }

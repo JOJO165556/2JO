@@ -638,9 +638,9 @@ export function CredentialsSection() {
       <div
         className="overflow-hidden rounded-[18px] border-2"
         style={{
-          borderColor: "rgb(255 255 255 / 0.16)",
-          backgroundColor: "#141412",
-          boxShadow: "0 24px 60px rgb(0 0 0 / 0.58), inset 0 1px 0 rgb(255 255 255 / 0.08)",
+          borderColor: "var(--border)",
+          backgroundColor: "var(--rack-bg)",
+          boxShadow: "0 24px 60px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.08)",
         }}
       >
         {/* Bolted rack top bezel */}
@@ -648,7 +648,7 @@ export function CredentialsSection() {
           className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 font-mono text-xs sm:px-6"
           style={{
             borderColor: "var(--border)",
-            backgroundColor: "#1d1c19",
+            backgroundColor: "var(--rack-header)",
             color: "var(--text-muted)",
           }}
           aria-hidden="true"
@@ -671,20 +671,20 @@ export function CredentialsSection() {
         <div className="relative px-4 py-6 sm:px-10 sm:py-8">
           <div
             className="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-4 flex-col items-center justify-around border-r py-4 sm:flex"
-            style={{ borderColor: "rgb(255 255 255 / 0.08)", backgroundColor: "#191815" }}
+            style={{ borderColor: "var(--border)", backgroundColor: "var(--rack-rail)" }}
             aria-hidden="true"
           >
             {Array.from({ length: 14 }).map((_, i) => (
-              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "rgb(255 255 255 / 0.16)" }} />
+              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "var(--border)" }} />
             ))}
           </div>
           <div
             className="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-4 flex-col items-center justify-around border-l py-4 sm:flex"
-            style={{ borderColor: "rgb(255 255 255 / 0.08)", backgroundColor: "#191815" }}
+            style={{ borderColor: "var(--border)", backgroundColor: "var(--rack-rail)" }}
             aria-hidden="true"
           >
             {Array.from({ length: 14 }).map((_, i) => (
-              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "rgb(255 255 255 / 0.16)" }} />
+              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "var(--border)" }} />
             ))}
           </div>
 
@@ -783,7 +783,7 @@ export function CredentialsSection() {
         {/* Bottom vented rack bezel */}
         <div
           className="flex h-6 items-center justify-center gap-1.5 border-t"
-          style={{ borderColor: "var(--border)", backgroundColor: "#191815" }}
+          style={{ borderColor: "var(--border)", backgroundColor: "var(--rack-rail)" }}
           aria-hidden="true"
         >
           {Array.from({ length: 18 }).map((_, i) => (

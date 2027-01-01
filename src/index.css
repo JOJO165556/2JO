@@ -163,6 +163,212 @@
   background-size: 32px 32px;
 }
 
+:root[data-theme="light"] .blueprint-grid {
+  background-image:
+    linear-gradient(rgb(20 20 19 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 20 19 / 0.05) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .btn-mirror {
+  border-color: rgb(20 20 19 / 0.16);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.45));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    var(--shadow);
+}
+
+/* Directional photon sweep theme transition (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Smooth fallback for browsers without View Transitions API */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition:
+    background-color 0.55s var(--ease),
+    color 0.45s var(--ease),
+    border-color 0.55s var(--ease),
+    box-shadow 0.55s var(--ease),
+    fill 0.45s var(--ease),
+    stroke 0.45s var(--ease) !important;
+}
+
+/* Luminous wavefront ring radiating from the theme toggle button */
+.theme-photon-wave {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0);
+  border: 2px solid var(--accent);
+  box-shadow:
+    0 0 24px 4px var(--accent-glow),
+    inset 0 0 24px 2px var(--accent-glow);
+  opacity: 0.92;
+  will-change: transform, opacity;
+  animation: theme-photon-expand 0.78s var(--ease) forwards;
+}
+
+@keyframes theme-photon-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Stack logos with monochrome light ink: invert cleanly in light theme */
+:root[data-theme="light"] .stack-logo-invert {
+  filter: invert(0.92);
+}
+
+:root[data-theme="light"] .stack-tile-grpc {
+  background-color: #242938 !important;
+  border-color: rgb(36 41 56 / 0.28) !important;
+}
+
+/* Chromatic vertical fading streak inspired by glitch typography for 404 */
+.fading-404 {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.fading-404::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(10%) scaleY(2.1);
+  transform-origin: top center;
+  background: linear-gradient(
+    90deg,
+    #6e471c 0%,
+    #b87d35 28%,
+    #eceae4 50%,
+    #d99a4e 72%,
+    #6e471c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: blur(7px);
+  opacity: 0.72;
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.95) 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.95) 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+}
+
+.fading-404-smear {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 72%;
+  height: 110px;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgb(217 154 78 / 0.65) 0%, rgb(110 71 28 / 0.3) 40%, transparent 100%) 24% 0 / 6% 96% no-repeat,
+    linear-gradient(180deg, rgb(184 125 53 / 0.48) 0%, rgb(110 71 28 / 0.2) 42%, transparent 100%) 38% 0 / 5% 84% no-repeat,
+    linear-gradient(180deg, rgb(236 234 228 / 0.62) 0%, rgb(217 154 78 / 0.5) 44%, transparent 100%) 50% 0 / 9% 100% no-repeat,
+    linear-gradient(180deg, rgb(184 125 53 / 0.5) 0%, rgb(110 71 28 / 0.22) 46%, transparent 100%) 62% 0 / 5% 86% no-repeat,
+    linear-gradient(180deg, rgb(217 154 78 / 0.48) 0%, rgb(110 71 28 / 0.18) 40%, transparent 100%) 76% 0 / 5% 76% no-repeat;
+  filter: blur(8px);
+  opacity: 0.78;
+}
+
+/* Light theme: crisp brass-ink melt with zero rectangular clipping box */
+:root[data-theme="light"] .fading-404 {
+  background: linear-gradient(180deg, #181715 0%, #181715 56%, #9e6319 88%, rgb(158 99 25 / 0.25) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .fading-404::before {
+  content: none;
+}
+
+:root[data-theme="light"] .fading-404-smear {
+  left: -20%;
+  right: -20%;
+  top: 78%;
+  height: 76px;
+  background:
+    linear-gradient(180deg, rgb(158 99 25 / 0.34) 0%, transparent 92%) 26% 0 / 5% 100% no-repeat,
+    linear-gradient(180deg, rgb(158 99 25 / 0.26) 0%, transparent 86%) 40% 0 / 4% 88% no-repeat,
+    linear-gradient(180deg, rgb(158 99 25 / 0.38) 0%, transparent 95%) 50% 0 / 7% 100% no-repeat,
+    linear-gradient(180deg, rgb(158 99 25 / 0.26) 0%, transparent 86%) 60% 0 / 4% 84% no-repeat,
+    linear-gradient(180deg, rgb(158 99 25 / 0.32) 0%, transparent 88%) 74% 0 / 4% 78% no-repeat;
+  filter: blur(6px);
+  opacity: 0.9;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+/* Brass impact halo ring pulsing under each Stack logo when it lands */
+.stack-impact-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 18px 2px var(--accent-glow);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.stack-tile-landed .stack-impact-halo {
+  animation: stack-halo-ripple 0.8s var(--ease) forwards;
+}
+
+@keyframes stack-halo-ripple {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+/* Gentle fade-in on page load / hash reload */
+.page-fade-in {
+  animation: page-fade-in 0.45s var(--ease) both;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -179,7 +385,10 @@
 
   .conduit-pulse,
   .gear-spin,
-  .gear-spin-reverse {
+  .gear-spin-reverse,
+  .theme-photon-wave,
+  .stack-tile-landed .stack-impact-halo,
+  .page-fade-in {
     animation: none;
   }
 }

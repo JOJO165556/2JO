@@ -5,6 +5,9 @@ import "@fontsource-variable/sora";
 import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
 import { App } from "./App";
+import { printConsoleEasterEgg } from "./utils/consoleEasterEgg";
+
+printConsoleEasterEgg();
 
 const rootEl = document.getElementById("root");
 if (!rootEl) {

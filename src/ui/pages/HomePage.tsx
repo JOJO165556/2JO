@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
+import { useReducedMotion } from "../../perf/useReducedMotion";
 import { IntroGlitch } from "../intro/IntroGlitch";
 import { Navbar } from "../layout/Navbar";
+import { BackToTopButton } from "../primitives/BackToTopButton";
 import { ConduitBridge } from "../primitives/ConduitBridge";
 import { ContactSection } from "../sections/ContactSection";
 import { CredentialsSection } from "../sections/CredentialsSection";
@@ -18,33 +20,85 @@ const observedIds = ["intro", "profil", "projets", "stack", "certifications", "c
 export function HomePage() {
   const locale = usePortfolioStore((s) => s.locale);
   const setActiveSection = usePortfolioStore((s) => s.setActiveSection);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
   useEffect(() => {
-    const sections = observedIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const hashId = window.location.hash.replace(/^#/, "");
+    if (!hashId) {
+      window.scrollTo(0, 0);
+      return;
+    }
 
-    if (sections.length === 0) return;
+    const target = document.getElementById(hashId);
+    if (!target) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const top = visible[0];
-        if (top) {
-          setActiveSection(top.target.id);
+    window.requestAnimationFrame(() => {
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
+      window.scrollTo({
+        top,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    });
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    let rafId: number | null = null;
+    let lastActive = "";
+
+    const updateActiveSection = () => {
+      rafId = null;
+      const sections = observedIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (sections.length === 0) return;
+
+      const anchorY = window.innerHeight * 0.32;
+      let nextId = "intro";
+
+      // At the bottom of the page, always highlight Contact
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        nextId = "contact";
+      } else {
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= anchorY) {
+            nextId = section.id;
+          }
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
-    );
+      }
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      if (nextId !== lastActive) {
+        lastActive = nextId;
+        setActiveSection(nextId);
+        const nextHash = nextId === "intro" ? window.location.pathname : `#${nextId}`;
+        if (window.location.hash !== (nextId === "intro" ? "" : `#${nextId}`)) {
+          window.history.replaceState(null, "", nextHash);
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [setActiveSection]);
 
   return (
@@ -62,7 +116,7 @@ export function HomePage() {
 
       <IntroGlitch />
 
-      <div className="relative z-10">
+      <div className="page-fade-in relative z-10">
         <Navbar />
 
         <main id="main-content" className="pb-6">
@@ -78,6 +132,8 @@ export function HomePage() {
           <ConduitBridge label={locale === "fr" ? "flux sortie" : "outbound stream"} />
           <ContactSection />
         </main>
+
+        <BackToTopButton />
       </div>
     </div>
   );

@@ -83,7 +83,7 @@ function GearWheel({
           />
         ) : null}
         <path d={d} fill={fill} stroke={stroke} strokeWidth="1.2" strokeLinejoin="round" />
-        <circle cx={0} cy={0} r={innerRimR} fill="#141412" stroke={stroke} strokeWidth="1.1" />
+        <circle cx={0} cy={0} r={innerRimR} fill="var(--frame-bar)" stroke={stroke} strokeWidth="1.1" />
         {spokeAngles.map((deg) => {
           const rad = (deg * Math.PI) / 180;
           return (
@@ -99,8 +99,8 @@ function GearWheel({
             />
           );
         })}
-        <circle cx={0} cy={0} r={hubR} fill="#d99a4e" stroke="#141412" strokeWidth="1.6" />
-        <circle cx={0} cy={0} r={hubR * 0.4} fill="#141412" />
+        <circle cx={0} cy={0} r={hubR} fill="var(--accent)" stroke="var(--frame-bar)" strokeWidth="1.6" />
+        <circle cx={0} cy={0} r={hubR * 0.4} fill="var(--frame-bar)" />
       </g>
     </g>
   );

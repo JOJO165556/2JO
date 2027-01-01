@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
   stackCategoryLabels,
   stackItems,
@@ -7,6 +8,7 @@ import {
   type StackItem,
   type StackKey,
 } from "../../content";
+import { useReducedMotion } from "../../perf/useReducedMotion";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
 import { SectionHeading } from "../primitives/SectionHeading";
 import { MechanicalGearTrain } from "../primitives/MechanicalGearTrain";
@@ -28,15 +30,62 @@ const categoryOrder: StackCategory[] = [
   "architecture",
 ];
 
+const lightInvertKeys = new Set<StackKey>(["prisma", "flask", "bash", "ngrok", "websockets"]);
+
 /** Categorized stack displaying only tools with official SVG/WebP logos and hover/tap tooltips. */
 export function StackSection() {
   const locale = usePortfolioStore((s) => s.locale);
+  const reducedMotion = useReducedMotion();
   const [activeKey, setActiveKey] = useState<StackKey | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const hasDroppedRef = useRef(false);
+
+  useEffect(() => {
+    if (reducedMotion || hasDroppedRef.current) return;
+    const container = gridRef.current;
+    if (!container) return;
+
+    const tiles = Array.from(container.querySelectorAll<HTMLElement>("[data-stack-tile]"));
+    if (tiles.length === 0) return;
+
+    gsap.set(tiles, { y: -56, opacity: 0, scale: 0.82 });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        hasDroppedRef.current = true;
+
+        tiles.forEach((tile, index) => {
+          gsap.to(tile, {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.56,
+            delay: Math.min(index * 0.048, 1.8),
+            ease: "bounce.out",
+            clearProps: "transform",
+            onStart: () => {
+              window.setTimeout(() => tile.classList.add("stack-tile-landed"), 220);
+            },
+          });
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
   const renderLogo = (item: StackItem<StackKey>) => {
     const isActive = activeKey === item.key;
+    const isInverted = lightInvertKeys.has(item.key);
+    const isGrpc = item.key === "grpc";
+
     return (
-      <li key={item.key} className="relative">
+      <li key={item.key} data-stack-tile className="relative">
+        <span className="stack-impact-halo" aria-hidden="true" />
         <button
           type="button"
           onMouseEnter={() => setActiveKey(item.key)}
@@ -46,7 +95,9 @@ export function StackSection() {
           onClick={() => setActiveKey((prev) => (prev === item.key ? null : item.key))}
           aria-label={item.label}
           title={item.label}
-          className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-[var(--radius)] border transition-colors"
+          className={`flex h-11 w-full cursor-pointer items-center justify-center rounded-[var(--radius)] border transition-colors sm:h-12 sm:w-12 ${
+            isGrpc ? "stack-tile-grpc" : ""
+          }`}
           style={{
             borderColor: isActive ? "var(--accent)" : "var(--border)",
             backgroundColor: isActive ? "var(--surface-2)" : "var(--bg-elev)",
@@ -59,7 +110,7 @@ export function StackSection() {
             width={24}
             height={24}
             loading="lazy"
-            className="h-6 w-6 object-contain"
+            className={`h-6 w-6 object-contain ${isInverted ? "stack-logo-invert" : ""}`}
             aria-hidden="true"
           />
         </button>
@@ -89,7 +140,7 @@ export function StackSection() {
     >
       <div
         className="relative overflow-hidden rounded-[var(--radius)] border p-5 sm:p-8 lg:p-10"
-        style={{ borderColor: "var(--border)", backgroundColor: "rgb(21 21 19 / 0.88)" }}
+        style={{ borderColor: "var(--border)", backgroundColor: "var(--panel)" }}
       >
         <div className="mb-8 flex flex-wrap items-center justify-between gap-6">
           <div className="min-w-0 max-w-xl">
@@ -102,7 +153,7 @@ export function StackSection() {
           <MechanicalGearTrain />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {categoryOrder.map((category) => {
             const withIcons = stackItems.filter(
               (item) => item.category === category && Boolean(item.icon),
@@ -125,7 +176,9 @@ export function StackSection() {
                   {stackCategoryLabels[category][locale]}
                 </h3>
 
-                <ul className="flex flex-wrap gap-2.5">{withIcons.map(renderLogo)}</ul>
+                <ul className="grid grid-cols-5 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+                  {withIcons.map(renderLogo)}
+                </ul>
               </div>
             );
           })}

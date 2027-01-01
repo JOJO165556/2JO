@@ -33,7 +33,7 @@ export function ProfileSection() {
         className="blueprint-grid relative rounded-[var(--radius)] border p-5 sm:p-8 lg:p-10"
         style={{
           borderColor: "rgb(217 154 78 / 0.28)",
-          backgroundColor: "rgb(20 20 18 / 0.92)",
+          backgroundColor: "var(--panel)",
           boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.04)",
         }}
       >

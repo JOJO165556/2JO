@@ -1,15 +1,17 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { links, profile, type L10n } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
 import { ChevronDownIcon, ExternalLinkIcon } from "../primitives/Icons";
 import { MirrorLink } from "../primitives/MirrorButton";
 
 const heroLabels: Record<
-  "projectsCta" | "githubCta" | "adrTitle" | "adrHint" | "context" | "tradeoff" | "screenTag",
+  "projectsCta" | "githubCta" | "cvCta" | "adrTitle" | "adrHint" | "context" | "tradeoff" | "screenTag",
   L10n
 > = {
   projectsCta: { fr: "Voir les projets", en: "View projects" },
   githubCta: { fr: "GitHub", en: "GitHub" },
+  cvCta: { fr: "Voir le CV", en: "View CV" },
   adrTitle: { fr: "Carnet de décisions (ADR)", en: "Decision log (ADR)" },
   adrHint: { fr: "Déplier une note", en: "Expand a note" },
   context: { fr: "Problème", en: "Context" },
@@ -31,9 +33,9 @@ export function HeroSection() {
       <div
         className="overflow-hidden rounded-[26px] border p-2.5 sm:rounded-[22px] sm:p-3.5"
         style={{
-          backgroundColor: "#1b1a17",
-          borderColor: "rgb(255 255 255 / 0.16)",
-          boxShadow: "0 28px 70px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.12)",
+          backgroundColor: "var(--frame)",
+          borderColor: "var(--border)",
+          boxShadow: "0 28px 70px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.12)",
         }}
       >
         {/* Mobile earpiece speaker notch */}
@@ -48,7 +50,7 @@ export function HeroSection() {
           className="flex flex-wrap items-center justify-between gap-2 rounded-t-[14px] border border-b-0 px-4 py-2.5 font-mono text-xs"
           style={{
             borderColor: "var(--border)",
-            backgroundColor: "#141412",
+            backgroundColor: "var(--frame-bar)",
             color: "var(--text-muted)",
           }}
         >
@@ -61,8 +63,8 @@ export function HeroSection() {
           className="grid grid-cols-1 items-center gap-8 rounded-b-[14px] border p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
           style={{
             borderColor: "var(--border)",
-            backgroundColor: "#111110",
-            boxShadow: "inset 0 2px 18px rgb(0 0 0 / 0.45)",
+            backgroundColor: "var(--bg)",
+            boxShadow: "inset 0 2px 18px rgb(0 0 0 / 0.16)",
           }}
         >
           <div className="min-w-0 lg:col-span-7">
@@ -115,6 +117,19 @@ export function HeroSection() {
                 {heroLabels.githubCta[locale]}
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
               </MirrorLink>
+
+              <Link
+                to={`/cv?lang=${locale}`}
+                className="inline-flex min-h-11 items-center rounded-[var(--radius)] border px-5 text-sm font-medium transition-colors"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--surface)",
+                  color: "var(--text)",
+                  transitionDuration: "var(--t-fast)",
+                }}
+              >
+                {heroLabels.cvCta[locale]}
+              </Link>
             </div>
           </div>
 
@@ -231,12 +246,12 @@ export function HeroSection() {
 
       {/* Monitor stand neck + foot */}
       <div className="mx-auto hidden flex-col items-center sm:flex" aria-hidden="true">
-        <div className="h-5 w-20" style={{ backgroundColor: "#1f1e1b" }} />
+        <div className="h-5 w-20" style={{ backgroundColor: "var(--frame-stand)" }} />
         <div
           className="h-2.5 w-52 rounded-full border-t"
           style={{
-            backgroundColor: "#262521",
-            borderColor: "rgb(255 255 255 / 0.14)",
+            backgroundColor: "var(--frame-foot)",
+            borderColor: "var(--border)",
           }}
         />
       </div>

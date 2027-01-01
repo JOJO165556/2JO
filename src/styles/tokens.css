@@ -1,6 +1,8 @@
 /* Direction A : Carbone et laiton (60 % fond, 30 % surfaces, 10 % accent).
    Contrastes pensés pour WCAG AA (au moins 4,5:1 pour le texte). */
 :root {
+  color-scheme: dark;
+
   /* 60 % : fond carbone neutre */
   --bg: #111110;
   --bg-elev: #151513;
@@ -9,6 +11,18 @@
   --surface: #191917;
   --surface-2: #22211e;
   --border: rgb(255 255 255 / 0.09);
+
+  /* Conteneurs IT (moniteur, plan, baie serveur) */
+  --nav-bg: rgb(17 17 16 / 0.88);
+  --frame: #1b1a17;
+  --frame-bar: #141412;
+  --frame-stand: #1f1e1b;
+  --frame-foot: #262521;
+  --panel: rgb(20 20 18 / 0.92);
+  --panel-alt: rgb(17 17 16 / 0.9);
+  --rack-bg: #141412;
+  --rack-header: #1d1c19;
+  --rack-rail: #191815;
 
   /* Texte ivoire doux */
   --text: #eceae4;
@@ -38,4 +52,40 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 0.2s;
   --t-slow: 0.7s;
+}
+
+/* Variante claire : papier cassé chaud et laiton assombri pour conserver WCAG AA */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f5f1;
+  --bg-elev: #eeece5;
+
+  --surface: #ffffff;
+  --surface-2: #e7e4db;
+  --border: rgb(20 20 19 / 0.12);
+
+  --nav-bg: rgb(246 245 241 / 0.9);
+  --frame: #e2dfd6;
+  --frame-bar: #eae7df;
+  --frame-stand: #d5d1c6;
+  --frame-foot: #c8c4b8;
+  --panel: rgb(255 255 255 / 0.94);
+  --panel-alt: rgb(249 248 244 / 0.94);
+  --rack-bg: #f1efe9;
+  --rack-header: #e3e0d7;
+  --rack-rail: #e7e4dc;
+
+  --text: #181715;
+  --text-muted: #57544c;
+
+  --accent: #9e6319;
+  --accent-ink: #faf8f3;
+  --accent-glow: rgb(158 99 25 / 0.22);
+
+  --ok: #1f7a53;
+  --warn: #4f6475;
+  --err: #b33b32;
+
+  --shadow: 0 10px 28px rgb(20 20 19 / 0.1);
 }

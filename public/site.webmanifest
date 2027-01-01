@@ -1,0 +1,22 @@
+{
+  "name": "Yao Josué HOUNKPATI | Portfolio Backend",
+  "short_name": "2JO",
+  "description": "Portfolio de Yao Josué HOUNKPATI, développeur backend (Python, FastAPI, Django, PostgreSQL, Docker, TypeScript).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111110",
+  "theme_color": "#111110",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

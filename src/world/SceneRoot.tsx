@@ -23,9 +23,11 @@ class WebGLErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 /** Lazy-loaded 3D IT world backdrop. Falls back silently to pure 2D HTML if WebGL fails. */
 export default function SceneRoot() {
   const reducedMotion = useReducedMotion();
+  const theme = usePortfolioStore((s) => s.theme);
   const qualityTier = usePortfolioStore((s) => s.qualityTier);
   const setQualityTier = usePortfolioStore((s) => s.setQualityTier);
   const [supported, setSupported] = useState(false);
+  const isLight = theme === "light";
 
   useEffect(() => {
     const ok = hasWebGLSupport();
@@ -42,7 +44,12 @@ export default function SceneRoot() {
 
   return (
     <WebGLErrorBoundary>
-      <div className="pointer-events-none fixed inset-0 z-0 opacity-90" aria-hidden="true">
+      <div
+        className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 ${
+          isLight ? "opacity-55" : "opacity-90"
+        }`}
+        aria-hidden="true"
+      >
         <Canvas
           camera={{ position: [0.3, 1.85, 3.8], fov: 48, near: 0.1, far: 80 }}
           dpr={dpr}
@@ -58,10 +65,10 @@ export default function SceneRoot() {
             );
           }}
         >
-          <fog attach="fog" args={["#111110", 12, 32]} />
-          <ambientLight intensity={0.9} />
+          <fog attach="fog" args={[isLight ? "#f6f5f1" : "#111110", 12, 32]} />
+          <ambientLight intensity={isLight ? 1.1 : 0.9} />
           <directionalLight position={[6, 10, 8]} intensity={1.35} color="#f5e6cf" />
-          <pointLight position={[-4.2, 3.2, -2]} intensity={1.1} color="#d99a4e" />
+          <pointLight position={[-4.2, 3.2, -2]} intensity={isLight ? 0.65 : 1.1} color={isLight ? "#9e6319" : "#d99a4e"} />
           <pointLight position={[2.8, 4.6, -5.6]} intensity={0.9} color="#eceae4" />
 
           <PerformanceMonitor
@@ -71,7 +78,7 @@ export default function SceneRoot() {
           />
 
           <CameraRig />
-          <ItWorldPrimitives tier={qualityTier} reducedMotion={reducedMotion} />
+          <ItWorldPrimitives tier={qualityTier} reducedMotion={reducedMotion} isLight={isLight} />
         </Canvas>
       </div>
     </WebGLErrorBoundary>

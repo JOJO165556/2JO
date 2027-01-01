@@ -371,6 +371,89 @@ export const projects: Project<StackKey>[] = [
     ],
   },
   {
+    id: "portfolio-2jo",
+    title: {
+      fr: "Portfolio 2JO",
+      en: "2JO Portfolio",
+    },
+    summary: {
+      fr: "Portfolio bilingue (FR/EN) construit autour d'une source de contenu unique typée alimentant le site web et le CV imprimable.",
+      en: "Bilingual (FR/EN) portfolio built around a single typed content source powering both the website and the printable CV.",
+    },
+    objective: {
+      fr: "Maintenir le site, les fiches de projets et le CV à jour depuis un seul dossier sans duplication ni édition manuelle de fichiers séparés.",
+      en: "Keep the website, project cards, and CV in sync from a single folder with no duplication or manual edits across separate files.",
+    },
+    contribution: {
+      fr: "Conception de la direction visuelle Carbone et laiton, architecture React/TypeScript stricte, pipeline d'images WebP/AVIF (sharp) et animations légères.",
+      en: "Designed the Carbon and Brass visual direction, strict React/TypeScript architecture, sharp WebP/AVIF image pipeline, and lightweight animations.",
+    },
+    role: {
+      fr: "Auteur",
+      en: "Author",
+    },
+    stack: ["typescript", "react", "tailwind", "git"],
+    images: [
+      "/projects/portfolio-2jo/1.webp",
+      "/projects/portfolio-2jo/2.webp",
+      "/projects/portfolio-2jo/3.webp",
+      "/projects/portfolio-2jo/4.webp",
+      "/projects/portfolio-2jo/5.webp",
+      "/projects/portfolio-2jo/6.webp",
+      "/projects/portfolio-2jo/7.webp",
+      "/projects/portfolio-2jo/8.webp",
+    ],
+    mobileImages: [3, 4, 5, 6, 7],
+    repoUrl: "https://github.com/JOJO165556/2JO",
+    offlineDemo: false,
+    inCv: false,
+    decisions: [
+      {
+        fr: "Contenu strictement séparé de l'interface dans src/content/ avec traduction FR/EN vérifiée à la compilation TypeScript.",
+        en: "Content strictly separated from UI inside src/content/ with FR/EN translations enforced at TypeScript compile time.",
+      },
+      {
+        fr: "HTML complet accessible sans WebGL ; la couche 3D est ajoutée en différé par-dessus.",
+        en: "Complete HTML site accessible without WebGL; the 3D layer is lazily mounted on top.",
+      },
+    ],
+  },
+  {
+    id: "cva",
+    title: {
+      fr: "CVA (Centre Vétérinaire d'Adidogomé)",
+      en: "CVA (Adidogomé Veterinary Center)",
+    },
+    summary: {
+      fr: "Site vitrine rapide déployé sur Vercel pour une clinique vétérinaire à Lomé.",
+      en: "Fast showcase website deployed on Vercel for a veterinary clinic in Lomé.",
+    },
+    objective: {
+      fr: "Offrir une présence en ligne claire avec prise de contact directe par appel et WhatsApp.",
+      en: "Provide a clear online presence with direct phone and WhatsApp contact.",
+    },
+    contribution: {
+      fr: "Développement Vue 3 / Vite / Tailwind CSS v4, optimisation des images WebP et SEO de base.",
+      en: "Built with Vue 3 / Vite / Tailwind CSS v4, WebP image optimization, and basic SEO.",
+    },
+    role: {
+      fr: "Développeur frontend",
+      en: "Frontend developer",
+    },
+    stack: ["vue", "tailwind"],
+    images: ["/projects/cva/1.webp"],
+    repoUrl: "https://github.com/JOJO165556/CVA",
+    liveUrl: "https://cva-lome.vercel.app/",
+    offlineDemo: false,
+    inCv: false,
+    decisions: [
+      {
+        fr: "Tokens CSS dédiés, robots.txt, sitemap.xml et balises Open Graph.",
+        en: "Dedicated CSS tokens, robots.txt, sitemap.xml, and Open Graph metadata.",
+      },
+    ],
+  },
+  {
     id: "iai-chat",
     title: {
       fr: "IAI-CHAT",
@@ -620,79 +703,6 @@ export const projects: Project<StackKey>[] = [
       {
         fr: "Regroupement volontaire en une seule fiche pour montrer la progression sans diluer la section Projets.",
         en: "Intentionally grouped into one entry to highlight progression without cluttering the Projects section.",
-      },
-    ],
-  },
-  {
-    id: "portfolio-2jo",
-    title: {
-      fr: "Portfolio 2JO",
-      en: "2JO Portfolio",
-    },
-    summary: {
-      fr: "Portfolio bilingue (FR/EN) construit autour d'une source de contenu unique typée alimentant le site web et le CV imprimable.",
-      en: "Bilingual (FR/EN) portfolio built around a single typed content source powering both the website and the printable CV.",
-    },
-    objective: {
-      fr: "Maintenir le site, les fiches de projets et le CV à jour depuis un seul dossier sans duplication ni édition manuelle de fichiers séparés.",
-      en: "Keep the website, project cards, and CV in sync from a single folder with no duplication or manual edits across separate files.",
-    },
-    contribution: {
-      fr: "Conception de la direction visuelle Carbone et laiton, architecture React/TypeScript stricte, pipeline d'images WebP/AVIF (sharp) et animations légères.",
-      en: "Designed the Carbon and Brass visual direction, strict React/TypeScript architecture, sharp WebP/AVIF image pipeline, and lightweight animations.",
-    },
-    role: {
-      fr: "Auteur",
-      en: "Author",
-    },
-    stack: ["typescript", "react", "tailwind", "git"],
-    images: [],
-    repoUrl: "https://github.com/JOJO165556/2JO",
-    offlineDemo: false,
-    inCv: false,
-    decisions: [
-      {
-        fr: "Contenu strictement séparé de l'interface dans src/content/ avec traduction FR/EN vérifiée à la compilation TypeScript.",
-        en: "Content strictly separated from UI inside src/content/ with FR/EN translations enforced at TypeScript compile time.",
-      },
-      {
-        fr: "HTML complet accessible sans WebGL ; la couche 3D est ajoutée en différé par-dessus.",
-        en: "Complete HTML site accessible without WebGL; the 3D layer is lazily mounted on top.",
-      },
-    ],
-  },
-  {
-    id: "cva",
-    title: {
-      fr: "CVA (Centre Vétérinaire d'Adidogomé)",
-      en: "CVA (Adidogomé Veterinary Center)",
-    },
-    summary: {
-      fr: "Site vitrine rapide déployé sur Vercel pour une clinique vétérinaire à Lomé.",
-      en: "Fast showcase website deployed on Vercel for a veterinary clinic in Lomé.",
-    },
-    objective: {
-      fr: "Offrir une présence en ligne claire avec prise de contact directe par appel et WhatsApp.",
-      en: "Provide a clear online presence with direct phone and WhatsApp contact.",
-    },
-    contribution: {
-      fr: "Développement Vue 3 / Vite / Tailwind CSS v4, optimisation des images WebP et SEO de base.",
-      en: "Built with Vue 3 / Vite / Tailwind CSS v4, WebP image optimization, and basic SEO.",
-    },
-    role: {
-      fr: "Développeur frontend",
-      en: "Frontend developer",
-    },
-    stack: ["vue", "tailwind"],
-    images: ["/projects/cva/1.webp"],
-    repoUrl: "https://github.com/JOJO165556/CVA",
-    liveUrl: "https://cva-lome.vercel.app/",
-    offlineDemo: false,
-    inCv: false,
-    decisions: [
-      {
-        fr: "Tokens CSS dédiés, robots.txt, sitemap.xml et balises Open Graph.",
-        en: "Dedicated CSS tokens, robots.txt, sitemap.xml, and Open Graph metadata.",
       },
     ],
   },

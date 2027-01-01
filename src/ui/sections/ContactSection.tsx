@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { buildMailtoUrl, buildWhatsAppUrl, links, profile, type L10n } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
-import { ExternalLinkIcon } from "../primitives/Icons";
+import { ExternalLinkIcon, MailIcon } from "../primitives/Icons";
 import { MirrorButton, MirrorLink } from "../primitives/MirrorButton";
 import { SectionHeading } from "../primitives/SectionHeading";
 
@@ -32,7 +32,7 @@ export function ContactSection() {
     <section
       id="contact"
       className="border-t pt-14 pb-[max(3.5rem,env(safe-area-inset-bottom))] sm:pt-20 sm:pb-24 lg:pt-24"
-      style={{ borderColor: "var(--border)", backgroundColor: "rgb(17 17 16 / 0.42)" }}
+      style={{ borderColor: "var(--border)", backgroundColor: "var(--panel)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -48,6 +48,7 @@ export function ContactSection() {
           </MirrorLink>
 
           <MirrorButton onClick={handleEmailClick}>
+            <MailIcon className="h-4 w-4" />
             {labels.email[locale]}
           </MirrorButton>
 

@@ -34,7 +34,7 @@ const labels: Record<
   live: { fr: "Voir le site", en: "Live site" },
   details: { fr: "Voir les détails", en: "View details" },
   showAll: { fr: "Voir tous les projets", en: "Show all projects" },
-  showLess: { fr: "Afficher la sélection", en: "Show featured only" },
+  showLess: { fr: "Réduire", en: "Show less" },
   deckLabel: { fr: "PROJETS", en: "PROJECTS" },
   privateRepo: { fr: "Code privé", en: "Private code" },
   publicRepo: { fr: "Code public", en: "Public code" },
@@ -58,11 +58,52 @@ function getInitials(text: string): string {
     .join("");
 }
 
+type DomainFilter = "all" | "backend" | "mobile" | "web";
+
+const filterLabels: Record<DomainFilter, L10n> = {
+  all: { fr: "Tous", en: "All" },
+  backend: { fr: "Backend", en: "Backend" },
+  mobile: { fr: "Mobile", en: "Mobile" },
+  web: { fr: "Web", en: "Web" },
+};
+
+const backendKeys = new Set<string>([
+  "fastapi",
+  "django",
+  "django-ninja",
+  "django-channels",
+  "nestjs",
+  "flask",
+  "celery",
+  "graphql",
+  "grpc",
+  "websockets",
+  "postgresql",
+  "mysql",
+  "redis",
+  "mongodb",
+  "neo4j",
+  "duckdb",
+  "dbt",
+  "prefect",
+  "docker",
+  "bash",
+]);
+
+function matchesDomain(project: Project<StackKey>, filter: DomainFilter): boolean {
+  if (filter === "all") return true;
+  const s = project.stack as readonly string[];
+  if (filter === "mobile") return s.includes("flutter") || s.includes("dart");
+  if (filter === "web") return s.includes("react") || s.includes("nextjs") || s.includes("vue");
+  return s.some((key) => backendKeys.has(key));
+}
+
 /** Projects section dealing cards one by one from a labeled deck into a uniform grid. */
 export function ProjectsSection() {
   const locale = usePortfolioStore((s) => s.locale);
   const reducedMotion = useReducedMotion();
   const [showAll, setShowAll] = useState(false);
+  const [domainFilter, setDomainFilter] = useState<DomainFilter>("all");
   const [selected, setSelected] = useState<Project<StackKey> | null>(null);
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false,
@@ -85,7 +126,12 @@ export function ProjectsSection() {
     .filter((item): item is Project<StackKey> => item !== undefined);
 
   const others = projects.filter((project) => !featuredOrder.includes(project.id));
-  const visible = showAll ? [...featured, ...others] : isMobile ? featured.slice(0, 3) : featured;
+  const allOrdered = [...featured, ...others];
+  const visible = showAll
+    ? allOrdered.filter((project) => matchesDomain(project, domainFilter))
+    : isMobile
+      ? featured.slice(0, 3)
+      : featured;
 
   const dealFromDeck = useCallback(() => {
     const container = gridRef.current;
@@ -198,7 +244,7 @@ export function ProjectsSection() {
         className="relative overflow-hidden rounded-[var(--radius)] border p-5 sm:p-8 lg:p-10"
         style={{
           borderColor: "rgb(217 154 78 / 0.22)",
-          backgroundColor: "rgb(17 17 16 / 0.9)",
+          backgroundColor: "var(--panel-alt)",
         }}
       >
         {/* Full-span layered volumetric cloud canopy crowning the project factory */}
@@ -210,8 +256,8 @@ export function ProjectsSection() {
         >
           <defs>
             <linearGradient id="cloud-canopy-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#d99a4e" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#d99a4e" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
@@ -221,14 +267,14 @@ export function ProjectsSection() {
           <path
             d="M 0 132 Q 70 74 165 88 Q 225 18 355 40 Q 435 4 545 48 Q 625 8 740 42 Q 845 6 960 56 Q 1065 36 1145 96 Q 1180 100 1200 122"
             fill="none"
-            stroke="#d99a4e"
+            stroke="var(--accent)"
             strokeOpacity="0.38"
             strokeWidth="1.4"
           />
           <path
             d="M 90 190 Q 150 112 260 120 Q 335 66 465 86 Q 555 56 670 90 Q 770 62 885 104 Q 1000 84 1105 140 L 1200 190"
             fill="none"
-            stroke="#eceae4"
+            stroke="var(--text)"
             strokeOpacity="0.1"
             strokeWidth="1.1"
           />
@@ -239,6 +285,37 @@ export function ProjectsSection() {
           title={labels.title[locale]}
           subtitle={labels.subtitle[locale]}
         />
+
+        {showAll ? (
+          <div
+            className="mb-6 flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={locale === "fr" ? "Filtrer les projets" : "Filter projects"}
+          >
+            {(["all", "backend", "mobile", "web"] as DomainFilter[]).map((key) => {
+              const active = domainFilter === key;
+              const count = allOrdered.filter((p) => matchesDomain(p, key)).length;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setDomainFilter(key)}
+                  aria-pressed={active}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border px-4 font-mono text-xs transition-colors"
+                  style={{
+                    borderColor: active ? "var(--accent)" : "var(--border)",
+                    backgroundColor: active ? "var(--surface-2)" : "var(--surface)",
+                    color: active ? "var(--accent)" : "var(--text-muted)",
+                    transitionDuration: "var(--t-fast)",
+                  }}
+                >
+                  <span>{filterLabels[key][locale]}</span>
+                  <span style={{ opacity: 0.72 }}>({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
 
         <div className="relative">
           {showDeck && !reducedMotion ? (
@@ -314,7 +391,7 @@ export function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => setSelected(project)}
-                    className="block w-full cursor-pointer overflow-hidden border-b text-left"
+                    className="relative block w-full cursor-pointer overflow-hidden border-b text-left"
                     style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
                     aria-label={`${labels.details[locale]} : ${project.title[locale]}`}
                   >
@@ -357,6 +434,30 @@ export function ProjectsSection() {
                         {getInitials(project.title[locale])}
                       </div>
                     )}
+
+                    {project.demoVideo ? (
+                      <span
+                        className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-[6px] border px-2 py-0.5 font-mono text-[11px] font-medium backdrop-blur-sm"
+                        style={{
+                          borderColor: "rgb(217 154 78 / 0.55)",
+                          backgroundColor: "rgb(17 17 16 / 0.82)",
+                          color: "#d99a4e",
+                        }}
+                      >
+                        {locale === "fr" ? "Démo vidéo" : "Video demo"}
+                      </span>
+                    ) : project.images.length > 1 ? (
+                      <span
+                        className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-[6px] border px-2 py-0.5 font-mono text-[11px] backdrop-blur-sm"
+                        style={{
+                          borderColor: "rgb(255 255 255 / 0.2)",
+                          backgroundColor: "rgb(17 17 16 / 0.78)",
+                          color: "#eceae4",
+                        }}
+                      >
+                        {project.images.length} {locale === "fr" ? "vues" : "views"}
+                      </span>
+                    ) : null}
                   </button>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -483,7 +584,51 @@ export function ProjectsSection() {
         <div className="mt-8 sm:mt-10">
           <button
             type="button"
-            onClick={() => setShowAll((prev) => !prev)}
+            onClick={() => {
+              if (!showAll) {
+                setShowAll(true);
+                return;
+              }
+
+              const scrollToProjects = () => {
+                window.requestAnimationFrame(() => {
+                  const section = document.getElementById("projets");
+                  if (!section) return;
+                  const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 72);
+                  window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+                });
+              };
+
+              const container = gridRef.current;
+              const baseCount = isMobile ? 3 : featured.length;
+              const extraCards = container
+                ? Array.from(container.querySelectorAll<HTMLElement>("[data-project-card]")).slice(
+                    baseCount,
+                  )
+                : [];
+
+              const resetAndCollapse = () => {
+                setShowAll(false);
+                setDomainFilter("all");
+                scrollToProjects();
+              };
+
+              if (reducedMotion || extraCards.length === 0) {
+                resetAndCollapse();
+                return;
+              }
+
+              gsap.killTweensOf(extraCards);
+              gsap.to(extraCards, {
+                opacity: 0,
+                scale: 0.94,
+                y: -14,
+                duration: 0.28,
+                stagger: { amount: 0.14, from: "end" },
+                ease: "power2.in",
+                onComplete: resetAndCollapse,
+              });
+            }}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius)] border px-5 text-sm font-medium transition-colors"
             style={{
               borderColor: "var(--border)",

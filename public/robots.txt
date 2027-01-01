@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /whoami
 
-Sitemap: https://2jo.hounkpatijosue2020.workers.dev/sitemap.xml
+Sitemap: https://2jo.yjh-dev.workers.dev/sitemap.xml
 
 # Step 2/3 : Bravo, tu lis vraiment les fichiers que les autres ignorent.
 # Prochaine route : /whoami

@@ -15,6 +15,7 @@ import {
   type StackCategory,
 } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
+import { formatDate, formatRange } from "../../utils/formatDate";
 import "./cv.css";
 
 const cvLabels: Record<
@@ -57,28 +58,6 @@ const cvProjectOrder = [
   "church-platform",
   "marketflow-backend",
 ];
-
-function formatDate(value: string, locale: Locale): string {
-  const parts = value.split("-");
-  const [year, month, day] = parts;
-  if (!year) return value;
-  if (month && day) {
-    return locale === "fr" ? `${day}/${month}/${year}` : `${year}-${month}-${day}`;
-  }
-  if (month) {
-    return `${month}/${year}`;
-  }
-  return year;
-}
-
-function formatRange(
-  start: string,
-  end: string | undefined,
-  locale: Locale,
-  present: string,
-): string {
-  return `${formatDate(start, locale)} - ${end ? formatDate(end, locale) : present}`;
-}
 
 /** Single-page single-column A4 ATS-friendly CV rendered directly from src/content/. */
 export function CvPage() {

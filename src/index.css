@@ -105,6 +105,64 @@
   top: 1rem;
 }
 
+/* Vertical flux conduit connecting IT world stations */
+.conduit-track {
+  background: rgb(217 154 78 / 0.16);
+}
+
+.conduit-pulse {
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  animation: conduit-flow 2.2s linear infinite;
+}
+
+@keyframes conduit-flow {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+/* Slow mechanical gear rotation for the Stack factory */
+.gear-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gear-rotate 26s linear infinite;
+}
+
+.gear-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gear-rotate-reverse 18s linear infinite;
+}
+
+@keyframes gear-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gear-rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Subtle blueprint drafting grid for Profile architecture view */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -117,5 +175,11 @@
 
   .btn-mirror:hover {
     transform: none;
+  }
+
+  .conduit-pulse,
+  .gear-spin,
+  .gear-spin-reverse {
+    animation: none;
   }
 }

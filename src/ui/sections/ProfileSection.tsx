@@ -1,5 +1,6 @@
 import { education, experiences, profile, type L10n } from "../../content";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
+import { formatRange } from "../../utils/formatDate";
 import { SectionHeading } from "../primitives/SectionHeading";
 
 const labels: Record<
@@ -19,10 +20,6 @@ const labels: Record<
   present: { fr: "Présent", en: "Present" },
 };
 
-function formatRange(start: string, end: string | undefined, presentLabel: string): string {
-  return `${start} - ${end ?? presentLabel}`;
-}
-
 /** Profile section combining narrative, goals, work experience, education, and evidence. */
 export function ProfileSection() {
   const locale = usePortfolioStore((s) => s.locale);
@@ -30,10 +27,31 @@ export function ProfileSection() {
   return (
     <section
       id="profil"
-      className="border-t py-14 sm:py-20 lg:py-24"
-      style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-elev)" }}
+      className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div
+        className="blueprint-grid relative rounded-[var(--radius)] border p-5 sm:p-8 lg:p-10"
+        style={{
+          borderColor: "rgb(217 154 78 / 0.28)",
+          backgroundColor: "rgb(20 20 18 / 0.92)",
+          boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.04)",
+        }}
+      >
+        {/* Architectural drafting registration marks */}
+        <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l" style={{ borderColor: "var(--accent)" }} aria-hidden="true" />
+        <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r" style={{ borderColor: "var(--accent)" }} aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l" style={{ borderColor: "var(--accent)" }} aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r" style={{ borderColor: "var(--accent)" }} aria-hidden="true" />
+
+        <div
+          className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b pb-3 font-mono text-xs"
+          style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
+          aria-hidden="true"
+        >
+          <span>ARCH / BLUEPRINT-01</span>
+          <span style={{ color: "var(--accent)" }}>REV 2026</span>
+        </div>
+
         <SectionHeading
           index="01"
           title={labels.title[locale]}
@@ -81,7 +99,7 @@ export function ProfileSection() {
                     }}
                   >
                     <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-                      {formatRange(exp.start, exp.end, labels.present[locale])}
+                      {formatRange(exp.start, exp.end, locale, labels.present[locale])}
                     </p>
                     <h4 className="mt-1 text-base font-semibold">{exp.role[locale]}</h4>
                     <p className="text-sm" style={{ color: "var(--accent)" }}>
@@ -112,7 +130,7 @@ export function ProfileSection() {
                     }}
                   >
                     <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-                      {formatRange(edu.start, edu.end, labels.present[locale])}
+                      {formatRange(edu.start, edu.end, locale, labels.present[locale])}
                     </p>
                     <h4 className="mt-1 text-base font-semibold">{edu.school}</h4>
                     <p className="text-sm" style={{ color: "var(--text)" }}>

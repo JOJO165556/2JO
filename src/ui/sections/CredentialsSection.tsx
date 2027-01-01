@@ -10,6 +10,7 @@ import {
 } from "../../content";
 import { useReducedMotion } from "../../perf/useReducedMotion";
 import { usePortfolioStore } from "../../state/usePortfolioStore";
+import { formatDate } from "../../utils/formatDate";
 import { CloseIcon, ExternalLinkIcon } from "../primitives/Icons";
 import { SectionHeading } from "../primitives/SectionHeading";
 
@@ -189,8 +190,8 @@ function CertificationsRing({
               {active.issuer}
             </p>
             <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-              {active.date}
-              {active.expires ? ` (${labels.expires[locale]} ${active.expires})` : ""}
+              {formatDate(active.date, locale)}
+              {active.expires ? ` (${labels.expires[locale]} ${formatDate(active.expires, locale)})` : ""}
             </p>
           </div>
 
@@ -543,7 +544,7 @@ function BadgesVortex({
               {active.issuer}
             </p>
             <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-              {active.date}
+              {formatDate(active.date, locale)}
             </p>
           </div>
 
@@ -631,15 +632,67 @@ export function CredentialsSection() {
   return (
     <section
       id="certifications"
-      className="border-t py-14 sm:py-20 lg:py-24"
-      style={{ borderColor: "var(--border)" }}
+      className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          index="04"
-          title={labels.title[locale]}
-          subtitle={labels.subtitle[locale]}
-        />
+      {/* Physical server rack cabinet framing certifications & badges */}
+      <div
+        className="overflow-hidden rounded-[18px] border-2"
+        style={{
+          borderColor: "rgb(255 255 255 / 0.16)",
+          backgroundColor: "#141412",
+          boxShadow: "0 24px 60px rgb(0 0 0 / 0.58), inset 0 1px 0 rgb(255 255 255 / 0.08)",
+        }}
+      >
+        {/* Bolted rack top bezel */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 font-mono text-xs sm:px-6"
+          style={{
+            borderColor: "var(--border)",
+            backgroundColor: "#1d1c19",
+            color: "var(--text-muted)",
+          }}
+          aria-hidden="true"
+        >
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full border" style={{ borderColor: "rgb(255 255 255 / 0.35)" }} />
+            <span>RACK-04 / SECURITY VAULT</span>
+          </span>
+          <span className="flex items-center gap-3">
+            <span style={{ color: "var(--accent)" }}>KEY: VERIFIED</span>
+            <span className="hidden gap-1 sm:flex">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <span key={i} className="h-3 w-1 rounded-sm" style={{ backgroundColor: "rgb(255 255 255 / 0.14)" }} />
+              ))}
+            </span>
+          </span>
+        </div>
+
+        {/* Rack interior with left/right mounting hole rails */}
+        <div className="relative px-4 py-6 sm:px-10 sm:py-8">
+          <div
+            className="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-4 flex-col items-center justify-around border-r py-4 sm:flex"
+            style={{ borderColor: "rgb(255 255 255 / 0.08)", backgroundColor: "#191815" }}
+            aria-hidden="true"
+          >
+            {Array.from({ length: 14 }).map((_, i) => (
+              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "rgb(255 255 255 / 0.16)" }} />
+            ))}
+          </div>
+          <div
+            className="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-4 flex-col items-center justify-around border-l py-4 sm:flex"
+            style={{ borderColor: "rgb(255 255 255 / 0.08)", backgroundColor: "#191815" }}
+            aria-hidden="true"
+          >
+            {Array.from({ length: 14 }).map((_, i) => (
+              <span key={i} className="h-2 w-2 rounded-[2px] border" style={{ borderColor: "rgb(255 255 255 / 0.16)" }} />
+            ))}
+          </div>
+
+          <SectionHeading
+            index="04"
+            title={labels.title[locale]}
+            subtitle={labels.subtitle[locale]}
+          />
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
           <div className="flex flex-wrap gap-2">
@@ -725,6 +778,22 @@ export function CredentialsSection() {
             />
           </div>
         </div>
+        </div>
+
+        {/* Bottom vented rack bezel */}
+        <div
+          className="flex h-6 items-center justify-center gap-1.5 border-t"
+          style={{ borderColor: "var(--border)", backgroundColor: "#191815" }}
+          aria-hidden="true"
+        >
+          {Array.from({ length: 18 }).map((_, i) => (
+            <span
+              key={i}
+              className="h-1 w-3 rounded-full"
+              style={{ backgroundColor: "rgb(255 255 255 / 0.1)" }}
+            />
+          ))}
+        </div>
       </div>
 
       {zoomed ? (
@@ -751,7 +820,7 @@ export function CredentialsSection() {
                   {zoomed.title}
                 </h3>
                 <p className="mt-1 font-mono text-xs" style={{ color: "var(--accent)" }}>
-                  {zoomed.issuer}, {zoomed.date}
+                  {zoomed.issuer}, {formatDate(zoomed.date, locale)}
                 </p>
               </div>
               <button

@@ -43,9 +43,9 @@ const labels: Record<
 const featuredOrder = [
   "deedbook",
   "distrib-plus",
+  "cir",
   "cryptotracker-lab",
   "speedup-lab",
-  "cir",
   "church-platform",
 ];
 
@@ -64,18 +64,28 @@ export function ProjectsSection() {
   const reducedMotion = useReducedMotion();
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project<StackKey> | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false,
+  );
   const [showDeck, setShowDeck] = useState(!reducedMotion);
-  const [remainingCount, setRemainingCount] = useState(featuredOrder.length);
+  const [remainingCount, setRemainingCount] = useState(isMobile ? 3 : featuredOrder.length);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const hasDealtRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const featured = featuredOrder
     .map((id) => projects.find((project) => project.id === id))
     .filter((item): item is Project<StackKey> => item !== undefined);
 
   const others = projects.filter((project) => !featuredOrder.includes(project.id));
-  const visible = showAll ? [...featured, ...others] : featured;
+  const visible = showAll ? [...featured, ...others] : isMobile ? featured.slice(0, 3) : featured;
 
   const dealFromDeck = useCallback(() => {
     const container = gridRef.current;
@@ -182,10 +192,48 @@ export function ProjectsSection() {
   return (
     <section
       id="projets"
-      className="border-t py-14 sm:py-20 lg:py-24"
-      style={{ borderColor: "var(--border)" }}
+      className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div
+        className="relative overflow-hidden rounded-[var(--radius)] border p-5 sm:p-8 lg:p-10"
+        style={{
+          borderColor: "rgb(217 154 78 / 0.22)",
+          backgroundColor: "rgb(17 17 16 / 0.9)",
+        }}
+      >
+        {/* Full-span layered volumetric cloud canopy crowning the project factory */}
+        <svg
+          viewBox="0 0 1200 190"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute top-0 left-0 h-36 w-full opacity-55 sm:h-44"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="cloud-canopy-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#d99a4e" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#d99a4e" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 0 190 L 0 132 Q 70 74 165 88 Q 225 18 355 40 Q 435 4 545 48 Q 625 8 740 42 Q 845 6 960 56 Q 1065 36 1145 96 Q 1180 100 1200 122 L 1200 190 Z"
+            fill="url(#cloud-canopy-fill)"
+          />
+          <path
+            d="M 0 132 Q 70 74 165 88 Q 225 18 355 40 Q 435 4 545 48 Q 625 8 740 42 Q 845 6 960 56 Q 1065 36 1145 96 Q 1180 100 1200 122"
+            fill="none"
+            stroke="#d99a4e"
+            strokeOpacity="0.38"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M 90 190 Q 150 112 260 120 Q 335 66 465 86 Q 555 56 670 90 Q 770 62 885 104 Q 1000 84 1105 140 L 1200 190"
+            fill="none"
+            stroke="#eceae4"
+            strokeOpacity="0.1"
+            strokeWidth="1.1"
+          />
+        </svg>
+
         <SectionHeading
           index="02"
           title={labels.title[locale]}

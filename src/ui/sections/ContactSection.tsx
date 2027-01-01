@@ -6,7 +6,7 @@ import { MirrorButton, MirrorLink } from "../primitives/MirrorButton";
 import { SectionHeading } from "../primitives/SectionHeading";
 
 const labels: Record<
-  "title" | "subtitle" | "email" | "linkedin" | "whatsapp" | "cvPdf" | "cvView",
+  "title" | "subtitle" | "email" | "linkedin" | "whatsapp" | "cvView",
   L10n
 > = {
   title: { fr: "Contact", en: "Contact" },
@@ -17,7 +17,6 @@ const labels: Record<
   email: { fr: "Envoyer un e-mail", en: "Send an email" },
   linkedin: { fr: "LinkedIn", en: "LinkedIn" },
   whatsapp: { fr: "WhatsApp", en: "WhatsApp" },
-  cvPdf: { fr: "Télécharger le CV (PDF)", en: "Download CV (PDF)" },
   cvView: { fr: "Voir le CV", en: "View CV" },
 };
 
@@ -33,7 +32,7 @@ export function ContactSection() {
     <section
       id="contact"
       className="border-t pt-14 pb-[max(3.5rem,env(safe-area-inset-bottom))] sm:pt-20 sm:pb-24 lg:pt-24"
-      style={{ borderColor: "var(--border)", backgroundColor: "var(--bg-elev)" }}
+      style={{ borderColor: "var(--border)", backgroundColor: "rgb(17 17 16 / 0.42)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -57,16 +56,9 @@ export function ContactSection() {
             <ExternalLinkIcon className="h-3.5 w-3.5" />
           </MirrorLink>
 
-          <MirrorLink href={links.cvPdf[locale]}>
-            {labels.cvPdf[locale]}
-          </MirrorLink>
-        </div>
-
-        <div className="mt-5">
           <Link
             to={`/cv?lang=${locale}`}
-            className="inline-flex min-h-11 items-center font-mono text-[0.8125rem] underline-offset-4 hover:underline"
-            style={{ color: "var(--accent)" }}
+            className="btn-mirror text-sm font-medium"
           >
             {labels.cvView[locale]}
           </Link>
@@ -77,7 +69,7 @@ export function ContactSection() {
           style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
         >
           <span>
-            {profile.fullName}, {new Date().getFullYear()}
+            © {profile.fullName}, {new Date().getFullYear()}
           </span>
         </footer>
       </div>

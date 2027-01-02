@@ -180,6 +180,7 @@ export function CvPage() {
 
           <p className="cv-meta" style={{ marginTop: "4pt", lineHeight: 1.55 }}>
             <a href={`mailto:${email}`}>{email}</a> | +228 93 98 38 06 |{" "}
+            <a href={links.portfolioUrl}>2jo.yjh-dev.workers.dev</a> |{" "}
             <a href={links.githubUrl}>github.com/JOJO165556</a> |{" "}
             <a href={links.linkedinUrl}>linkedin.com/in/josue-hounkpati</a> |{" "}
             <a href={links.credlyUrl}>credly.com/users/josue-hounkpati</a>

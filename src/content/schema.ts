@@ -129,6 +129,7 @@ export interface ProfileContent {
 }
 
 export interface LinksContent {
+  portfolioUrl: string;
   linkedinUrl: string;
   githubUrl: string;
   credlyUrl: string;

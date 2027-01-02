@@ -1,6 +1,7 @@
 import type { LinksContent } from "./schema";
 
 export const links: LinksContent = {
+  portfolioUrl: "https://2jo.yjh-dev.workers.dev",
   linkedinUrl: "https://www.linkedin.com/in/josue-hounkpati/",
   githubUrl: "https://github.com/JOJO165556",
   credlyUrl: "https://www.credly.com/users/josue-hounkpati",
